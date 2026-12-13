@@ -308,3 +308,111 @@ def assign_cra(
         previous_cra=prev["name"] if prev else None,
         warnings=warnings,
     )
+
+
+# --- Stage 7: added to the MCP server only; the agent picks it up with no change ----------
+
+
+class SiteSkipped(BaseModel):
+    site_code: str
+    reason: str
+
+
+class CraReassigned(BaseModel):
+    from_cra: str
+    to_cra: str
+    role: Role
+    reassigned_sites: list[str]
+    skipped_sites: list[SiteSkipped] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+
+
+def reassign_cra(
+    conn: sqlite3.Connection,
+    from_cra: str,
+    to_cra: str,
+    today: date,
+    role: Role = "primary",
+    site_codes: list[str] | None = None,
+) -> CraReassigned:
+    """Hand over a CRA's sites (all of them in `role`, or only `site_codes`) to another CRA.
+
+    Typical use: a CRA goes on leave. Each site follows the same rules as assign_cra; sites
+    that break one are skipped with the reason, the rest move in one transaction.
+    """
+    src, dst = _cra(conn, from_cra), _cra(conn, to_cra)
+    if src["cra_id"] == dst["cra_id"]:
+        raise ActionError("from_cra and to_cra are the same person.")
+    if not dst["active"]:
+        raise ActionError(f"{dst['name']} ({dst['cra_id']}) is not an active CRA.")
+
+    held = [
+        r["site_code"]
+        for r in conn.execute(
+            "SELECT site_code FROM site_assignments WHERE cra_id = ? AND role = ? "
+            "ORDER BY site_code",
+            (src["cra_id"], role),
+        )
+    ]
+    if site_codes:
+        wanted = [_site(conn, s)["site_code"] for s in site_codes]
+        not_held = [s for s in wanted if s not in held]
+        if not_held:
+            raise ActionError(f"{src['name']} is not the {role} CRA of: {', '.join(not_held)}.")
+        held = wanted
+    if not held:
+        raise ActionError(f"{src['name']} has no sites as {role} CRA.")
+
+    moved: list[str] = []
+    skipped: list[SiteSkipped] = []
+    with conn:  # one transaction: all valid sites move, or none on an unexpected error
+        for code in held:
+            site = _site(conn, code)
+            if site["country"] != dst["country"]:
+                skipped.append(
+                    SiteSkipped(
+                        site_code=code,
+                        reason=(
+                            f"site in {site['country']}, {dst['name']} based in {dst['country']} "
+                            "(SOP-ACT-003 §2.2)"
+                        ),
+                    )
+                )
+                continue
+            other = _role_at(conn, code, dst["cra_id"])
+            if other is not None:
+                skipped.append(
+                    SiteSkipped(
+                        site_code=code,
+                        reason=(
+                            f"{dst['name']} is already the {other} CRA there; primary and "
+                            "backup must differ (SOP-ACT-003 §2.1)"
+                        ),
+                    )
+                )
+                continue
+            conn.execute(
+                "UPDATE site_assignments SET cra_id = ?, assigned_on = ? "
+                "WHERE site_code = ? AND role = ?",
+                (dst["cra_id"], today.isoformat(), code, role),
+            )
+            moved.append(code)
+
+    warnings = []
+    if moved:
+        warnings.append(
+            f"Hand-over: {src['name']} passes open action items and deviations of "
+            f"{len(moved)} site(s) to {dst['name']} within 10 business days (SOP-ACT-003 §2.4)."
+        )
+    if skipped:
+        warnings.append(
+            f"{len(skipped)} site(s) were not reassigned and still need a {role} CRA decision."
+        )
+    return CraReassigned(
+        from_cra=src["name"],
+        to_cra=dst["name"],
+        role=role,
+        reassigned_sites=moved,
+        skipped_sites=skipped,
+        warnings=warnings,
+    )

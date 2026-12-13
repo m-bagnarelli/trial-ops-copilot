@@ -97,9 +97,9 @@ Commands: `make data` (everything) · `make seed` (CTMS only, from the committed
 
 **Done when:** the full 5-message demo runs in Agent Chat UI.
 
-### Stage 7 — Extensibility proof
-- [ ] Add `reassign_cra` to the MCP Server only; restart that service; the agent uses it with zero agent changes
-- [ ] Documented as a step of the demo
+### Stage 7 — Extensibility proof  `[x]`
+- [x] `reassign_cra` added to the MCP Server only (`mcp_actions/`); restart that service and the agent uses it with zero agent changes (the agent factory re-discovers MCP tools on every run, and every MCP tool gets the same approval step)
+- [x] Documented as a step of the demo; the Stage 7 commit touches no file under `agent/` or `knowledge/`
 
 ### Stage 8 — Copilot as an MCP Server (optional part of the challenge)
 - [ ] Second MCP server exposing `ask_trial_copilot(question)` that runs the whole agent
@@ -124,4 +124,4 @@ Commands: `make data` (everything) · `make seed` (CTMS only, from the committed
 3. "Site 0006 had no visit in 10 weeks. Is that a problem, and who is the backup CRA in that country?" → KG + RAG
 4. "Schedule a monitoring visit at site 0006 next Tuesday with Ana Ruiz" → MCP `schedule_monitoring_visit`
 5. "Log a protocol deviation: patient visit out of window at site 0006" → MCP `log_protocol_deviation`
-6. Add `reassign_cra` to the MCP Server and use it without touching the agent
+6. "Lucía Ferreyra goes on leave: reassign all her primary sites to Martín Sosa" → MCP `reassign_cra`, a tool added to the MCP Server only (Stage 7), used without touching the agent

@@ -31,6 +31,7 @@ from trial_ops_copilot.mcp_actions import actions
 from trial_ops_copilot.mcp_actions.actions import (
     ActionError,
     CraAssigned,
+    CraReassigned,
     DeviationLogged,
     Role,
     Severity,
@@ -145,5 +146,23 @@ def build_server(
         people (SOP-ACT-003 §2).
         """
         return run(actions.assign_cra, site_code, cra, role)
+
+    @mcp.tool(annotations=WRITE)
+    def reassign_cra(
+        from_cra: Annotated[str, Field(description="CRA who hands the sites over (id or name)")],
+        to_cra: Annotated[str, Field(description="CRA who takes them (id or name)")],
+        role: Annotated[Role, Field(description="Which assignments move")] = "primary",
+        site_codes: Annotated[
+            list[str] | None,
+            Field(description="Only these sites; omit to move all of from_cra's sites"),
+        ] = None,
+    ) -> CraReassigned:
+        """Hand over a CRA's sites to another CRA, e.g. when a CRA goes on leave.
+
+        Moves every site where from_cra has the given role (or only site_codes). Sites in
+        another country, or where to_cra already has the other role, are skipped with the
+        reason (SOP-ACT-003 §2).
+        """
+        return run(actions.reassign_cra, from_cra, to_cra, role=role, site_codes=site_codes)
 
     return mcp

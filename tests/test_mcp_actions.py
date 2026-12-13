@@ -136,6 +136,34 @@ def test_assign_primary_warns_about_workload(conn):
     assert any("fewer primary sites" in w for w in r.warnings)
 
 
+def test_reassign_all_primary_sites(conn):
+    # Lucía (CRA-02) is primary of 0006 and 0007; Martín takes both
+    r = actions.reassign_cra(conn, "Lucía Ferreyra", "CRA-03", today=TODAY)
+    assert r.reassigned_sites == ["0006", "0007"] and r.skipped_sites == []
+    assert any("Hand-over" in w for w in r.warnings)
+    rows = conn.execute("SELECT site_code FROM site_assignments WHERE cra_id = 'CRA-03'")
+    assert [x[0] for x in rows] == ["0006", "0007"]
+
+
+def test_reassign_skips_sites_that_break_a_rule(conn):
+    # Ana is already backup of 0006, so she cannot become its primary
+    r = actions.reassign_cra(conn, "CRA-02", "Ana Ruiz", today=TODAY)
+    assert r.reassigned_sites == ["0007"]
+    assert [s.site_code for s in r.skipped_sites] == ["0006"]
+    assert "primary and backup must differ" in r.skipped_sites[0].reason
+
+
+def test_reassign_errors(conn):
+    with pytest.raises(ActionError, match="same person"):
+        actions.reassign_cra(conn, "CRA-02", "Lucía Ferreyra", today=TODAY)
+    with pytest.raises(ActionError, match="no sites as backup"):
+        actions.reassign_cra(conn, "CRA-03", "CRA-01", today=TODAY, role="backup")
+    with pytest.raises(ActionError, match="not the primary CRA of: 0101"):
+        actions.reassign_cra(conn, "CRA-02", "CRA-03", today=TODAY, site_codes=["0101"])
+    spain = actions.reassign_cra(conn, "CRA-04", "CRA-03", today=TODAY)
+    assert spain.reassigned_sites == [] and "Spain" in spain.skipped_sites[0].reason
+
+
 def test_business_days():
     assert business_days_between(date(2026, 12, 18), date(2026, 12, 21)) == 1  # Fri -> Mon
     assert business_days_between(TODAY, date(2026, 12, 21)) == 5
@@ -164,7 +192,12 @@ def server(tmp_path):
 async def test_lists_three_write_tools_with_schemas(server):
     async with Client(server) as client:
         tools = {t.name: t for t in (await client.list_tools()).tools}
-    assert set(tools) == {"schedule_monitoring_visit", "log_protocol_deviation", "assign_cra"}
+    assert set(tools) == {
+        "schedule_monitoring_visit",
+        "log_protocol_deviation",
+        "assign_cra",
+        "reassign_cra",  # Stage 7
+    }
     visit = tools["schedule_monitoring_visit"]
     assert set(visit.input_schema["required"]) == {"site_code", "cra", "visit_date"}
     assert visit.input_schema["properties"]["visit_date"]["format"] == "date"

@@ -163,6 +163,29 @@ async def test_mixed_turn_only_actions_need_approval():
     assert [a["name"] for a in request["action_requests"]] == ["schedule_monitoring_visit"]
 
 
+@pytest.mark.anyio
+async def test_a_new_action_tool_is_used_and_gated_with_no_agent_change():
+    """Stage 7: any tool handed over as an action tool gets the same approval step."""
+
+    @tool
+    def reassign_cra(from_cra: str, to_cra: str) -> str:
+        """Hand over a CRA's sites to another CRA."""
+        CALLS.append(("reassign_cra", {"from_cra": from_cra, "to_cra": to_cra}))
+        return '{"reassigned_sites": ["0006"]}'
+
+    model = ScriptedModel(
+        script=[call("reassign_cra", {"from_cra": "Lucía", "to_cra": "Ana"}), AIMessage("Done.")],
+        seen=[],
+    )
+    graph = build_agent(model, [query_knowledge], [reassign_cra], checkpointer=InMemorySaver())
+    await graph.ainvoke(USER, CFG)
+    assert (await graph.aget_state(CFG)).interrupts[0].value["action_requests"][0]["name"] == (
+        "reassign_cra"
+    )
+    await graph.ainvoke(Command(resume={"decisions": [{"type": "approve"}]}), CFG)
+    assert CALLS == [("reassign_cra", {"from_cra": "Lucía", "to_cra": "Ana"})]
+
+
 def test_routing_is_structural_only():
     """No keyword routing: the only branch is tools_condition (did the LLM ask for tools?)."""
     graph, _ = make([])
