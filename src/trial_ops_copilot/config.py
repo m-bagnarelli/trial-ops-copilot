@@ -27,7 +27,9 @@ class Settings(BaseSettings):
     rag_index_dir: Path = Path("data/index")
 
     ctms_db_path: Path = Path("data/ctms/ctms.db")
-    mcp_actions_url: str = "http://localhost:8001/mcp"
+    mcp_actions_url: str = "http://localhost:8001/mcp"  # where the agent finds the server
+    mcp_host: str = "127.0.0.1"  # where the server listens (0.0.0.0 inside Docker)
+    mcp_port: int = 8001
 
 
 @lru_cache

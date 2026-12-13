@@ -1,4 +1,4 @@
-.PHONY: setup test test-kg lint fmt up down data seed kg kg-refresh rag rag-search eval-rag ask smoke
+.PHONY: setup test test-kg lint fmt up down data seed kg kg-refresh rag rag-search eval-rag ask smoke mcp up-all
 
 setup:            ## install dependencies into .venv
 	uv sync
@@ -20,8 +20,11 @@ fmt:              ## auto-format
 up:               ## start local services (Neo4j for now)
 	docker compose up -d --wait
 
+up-all:           ## start Neo4j + the app services in Docker (MCP server on :8001)
+	docker compose --profile app up -d --build --wait
+
 down:
-	docker compose down
+	docker compose --profile app down
 
 data:             ## build all demo data from scratch (Stage 1)
 	uv run python -m trial_ops_copilot.data.ctgov
@@ -51,3 +54,6 @@ ask:              ## ask the knowledge subgraph: make ask Q="Who is the backup C
 
 smoke:            ## live end-to-end test (Claude + Neo4j + RAG); costs a few API calls
 	LIVE_SMOKE=1 uv run pytest tests/test_knowledge_live.py -v
+
+mcp:              ## run the MCP action server on the host: http://localhost:8001/mcp
+	uv run python -m trial_ops_copilot.mcp_actions

@@ -77,12 +77,13 @@ Commands: `make data` (everything) · `make seed` (CTMS only, from the committed
 
 **Result (live, Claude Sonnet 5.5):** Q1 took 2 planning rounds (find_studies, then study_sites for both studies in parallel) and listed 18 sites with their primary CRA. Q2 ran one search per source and cited SOP-MON-001 §3 and ICH E6 §3.11.4. Q3 combined site_details + backup_cras_for_site with the SOP rule (78 days > 8 weeks, under the 12-week escalation trigger) and named Ana Ruiz as backup.
 
-### Stage 5 — MCP action server
-- [ ] FastMCP server (streamable HTTP) with `schedule_monitoring_visit`, `log_protocol_deviation`, `assign_cra`
-- [ ] Pydantic input/output models → correct MCP JSON schemas; validation and clear errors (unknown site, date in the past, CRA not in country)
-- [ ] Writes go only to the CTMS
-- [ ] Contract tests using the MCP client (list tools, call tools, error cases)
-- [ ] Added to `docker-compose.yml`
+### Stage 5 — MCP action server  `[x]`
+- [x] MCP server (official `mcp` SDK, `MCPServer`, the class formerly known as FastMCP; Streamable HTTP on :8001) with `schedule_monitoring_visit`, `log_protocol_deviation`, `assign_cra`
+- [x] Typed inputs (`Annotated` + Pydantic `Field`) and Pydantic outputs → MCP input and output JSON schemas; rule violations come back as tool errors citing the SOP (unknown site, date in the past, CRA not in country, double booking, primary = backup); SOP reminders as `warnings`
+- [x] Business rules live in `mcp_actions/actions.py` (plain Python, tested directly); `server.py` only publishes them
+- [x] Writes go only to the CTMS; after each write the dynamic part of the KG is refreshed (best effort)
+- [x] Contract tests with the MCP client (`Client(server)`): list tools and schemas, call, rule errors, invalid arguments
+- [x] `Dockerfile` + `mcp-actions` service in `docker-compose.yml` (profile `app`: `make up-all`); `make mcp` runs it on the host
 
 **Done when:** MCP Inspector lists the three tools and the contract tests pass.
 

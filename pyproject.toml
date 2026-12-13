@@ -16,6 +16,7 @@ dependencies = [
     "langgraph>=0.6",
     "langchain-core>=0.3",
     "langchain-anthropic>=0.3",
+    "mcp>=2",
 ]
 
 [dependency-groups]

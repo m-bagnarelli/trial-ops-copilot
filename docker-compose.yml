@@ -16,5 +16,24 @@ services:
       retries: 40
       start_period: 5s
 
+  # MCP action server, the only writer of the CTMS. `make up-all` (profile "app") starts it;
+  # during development `make mcp` runs it on the host instead.
+  mcp-actions:
+    profiles: ["app"]
+    build: .
+    command: ["python", "-m", "trial_ops_copilot.mcp_actions", "--host", "0.0.0.0"]
+    ports:
+      - "8001:8001"
+    environment:
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USER: ${NEO4J_USER:-neo4j}
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:-change-me-locally}
+      CTMS_DB_PATH: /app/data/ctms/ctms.db
+    volumes:
+      - ./data/ctms:/app/data/ctms
+    depends_on:
+      neo4j:
+        condition: service_healthy
+
 volumes:
   neo4j-data:
