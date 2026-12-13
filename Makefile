@@ -18,7 +18,7 @@ fmt:              ## auto-format
 	uv run ruff check --fix .
 
 up:               ## start local services (Neo4j for now)
-	docker compose up -d
+	docker compose up -d --wait
 
 down:
 	docker compose down
