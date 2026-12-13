@@ -11,7 +11,7 @@ The agent decides on its own which route to take: there is no keyword or if/else
 > the public [ClinicalTrials.gov](https://clinicaltrials.gov) registry; every person in the data
 > (CRAs, investigators) is fictional.
 
-**Status:** Stage 5 (MCP action server) done. See [docs/ROADMAP.md](docs/ROADMAP.md) and [evals/reports/](evals/reports/rag_retrieval.md).
+**Status:** Stage 6 (agent + UI) built; live demo pending. See [docs/ROADMAP.md](docs/ROADMAP.md) and [evals/reports/](evals/reports/rag_retrieval.md).
 
 ## Quick start
 
@@ -31,6 +31,19 @@ make smoke                # live end-to-end test (a few API calls)
 make mcp                  # MCP action server at http://localhost:8001/mcp (or `make up-all`)
 ```
 
+### Chat with the copilot
+
+```bash
+make up && make kg && make rag   # data services and indexes
+make mcp                         # terminal 1: MCP action server (:8001)
+make agent                       # terminal 2: LangGraph dev server (:2024)
+```
+
+Open [Agent Chat UI](https://agentchat.vercel.app), deployment URL `http://localhost:2024`,
+graph id `copilot`. Every action pauses for approve / edit / reject before it runs.
+Or chat in the terminal with `make chat`. `make up-all` runs Neo4j, the MCP server and the
+agent in Docker instead.
+
 Inspect the MCP server with the [MCP Inspector](https://github.com/modelcontextprotocol/inspector):
 `npx @modelcontextprotocol/inspector`, transport "Streamable HTTP", URL `http://localhost:8001/mcp`.
 
@@ -40,7 +53,7 @@ Requirements: Python 3.12+, [uv](https://docs.astral.sh/uv/), Docker.
 
 ```
 src/trial_ops_copilot/
-  agent/        main agent: tool-calling loop (Stage 6)
+  agent/        main agent: tool-calling loop + human approval of actions (Stage 6)
   knowledge/    query_knowledge subgraph: plan -> KG + RAG in parallel -> cited answer (Stage 4)
   kg/           graph model, Neo4j loader, parametrized query library (Stage 2)
   rag/          loaders, chunking, embeddings, hybrid retrieval, eval (Stage 3)

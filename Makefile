@@ -1,4 +1,4 @@
-.PHONY: setup test test-kg lint fmt up down data seed kg kg-refresh rag rag-search eval-rag ask smoke mcp up-all
+.PHONY: setup test test-kg lint fmt up down data seed kg kg-refresh rag rag-search eval-rag ask smoke mcp up-all agent chat
 
 setup:            ## install dependencies into .venv
 	uv sync
@@ -57,3 +57,9 @@ smoke:            ## live end-to-end test (Claude + Neo4j + RAG); costs a few AP
 
 mcp:              ## run the MCP action server on the host: http://localhost:8001/mcp
 	uv run python -m trial_ops_copilot.mcp_actions
+
+agent:            ## LangGraph dev server for Agent Chat UI: http://localhost:2024 (graph "copilot")
+	uv run langgraph dev --no-browser
+
+chat:             ## chat with the copilot in the terminal (needs `make mcp` running)
+	uv run python -m trial_ops_copilot.agent

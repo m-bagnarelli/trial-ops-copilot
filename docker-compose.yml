@@ -35,5 +35,26 @@ services:
       neo4j:
         condition: service_healthy
 
+  # The copilot agent behind the LangGraph dev server (API at http://localhost:2024).
+  # Open https://agentchat.vercel.app and connect it to that URL, graph id "copilot".
+  agent:
+    profiles: ["app"]
+    build: .
+    command: ["langgraph", "dev", "--host", "0.0.0.0", "--port", "2024", "--no-browser"]
+    ports:
+      - "2024:2024"
+    env_file: .env
+    environment:
+      NEO4J_URI: bolt://neo4j:7687
+      MCP_ACTIONS_URL: http://mcp-actions:8001/mcp
+      CTMS_DB_PATH: /app/data/ctms/ctms.db
+    volumes:
+      - ./data:/app/data            # RAG index, embedding model cache, CTMS (read only use)
+    depends_on:
+      neo4j:
+        condition: service_healthy
+      mcp-actions:
+        condition: service_started
+
 volumes:
   neo4j-data:

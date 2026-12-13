@@ -88,12 +88,12 @@ Commands: `make data` (everything) · `make seed` (CTMS only, from the committed
 **Done when:** MCP Inspector lists the three tools and the contract tests pass.
 
 ### Stage 6 — Agent + UI
-- [ ] LangGraph agent: tool-calling loop (agent → tools → agent), tools = `query_knowledge` + MCP tools loaded at runtime with `langchain-mcp-adapters`
-- [ ] Checkpointer for conversation memory
-- [ ] Optional human confirmation (`interrupt()`) before any MCP tool, regardless of its name
-- [ ] `langgraph.json` + `langgraph dev`; connect Agent Chat UI
-- [ ] Test that asserts the graph has no content-based conditional edges
-- [ ] Agent and UI added to `docker-compose.yml`
+- [x] LangGraph agent (`agent/graph.py`): tool-calling loop (agent → tools → agent); tools = `query_knowledge` + MCP tools discovered at runtime (`langchain.mcp.MCPAdapter`, the successor of `langchain-mcp-adapters`)
+- [x] Conversation memory: checkpointer (provided by `langgraph dev`; `InMemorySaver` in `make chat`)
+- [x] Human confirmation (`interrupt()`) before any MCP tool, regardless of its name: approve / edit / reject, Agent Inbox payload so Agent Chat UI renders it (`REQUIRE_ACTION_APPROVAL`)
+- [x] `langgraph.json` + `langgraph dev` (`make agent`); UI = hosted Agent Chat UI (https://agentchat.vercel.app), no custom frontend; terminal chat `make chat`
+- [x] Test that the only conditional edge is `tools_condition` (no content-based routing)
+- [x] Agent added to `docker-compose.yml` (profile `app`, `make up-all`)
 
 **Done when:** the full 5-message demo runs in Agent Chat UI.
 

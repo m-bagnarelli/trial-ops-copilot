@@ -17,6 +17,8 @@ dependencies = [
     "langchain-core>=0.3",
     "langchain-anthropic>=0.3",
     "mcp>=2",
+    "langchain[mcp]>=1",
+    "langgraph-cli[inmem]>=0.4",
 ]
 
 [dependency-groups]
