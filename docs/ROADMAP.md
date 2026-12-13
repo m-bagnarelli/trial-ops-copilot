@@ -66,7 +66,7 @@ Commands: `make data` (everything) · `make seed` (CTMS only, from the committed
 
 **Result:** dense hit@5 1.0, MRR 0.89; hybrid 0.93 / 0.79; BM25 0.80 / 0.76. Dense is the default: our questions are paraphrases and BM25 adds noise (`evals/reports/rag_retrieval.md`). Demo question 2 as typed gets SOP-MON-001 §3 at rank 1, but the five short SOP sections crowd ICH E6 §3.11.4 out of the top 5. A standalone query per source ("How often should monitoring visits be performed at trial sites?", `source="ich"`) returns §3.11.4 at rank 1, so that becomes the Stage 4 planner's job.
 
-### Stage 4 — Informational graph (`query_knowledge`)
+### Stage 4 — Informational graph (`query_knowledge`)  `[x]`
 - [x] LangGraph subgraph (`knowledge/graph.py`): plan (Claude structured output picks typed KG queries and/or doc searches), run all calls in parallel with `Send`, re-plan with the evidence (max 3 rounds) to chain calls, synthesize with [n] citations
 - [x] Plan schema built from the KG query library (discriminated union, one model per query), so the LLM can only pick existing queries with valid parameters
 - [x] Planner rewrites the question into standalone doc searches, one per source when it asks for both ("our SOP and ICH E6")
@@ -74,6 +74,8 @@ Commands: `make data` (everything) · `make seed` (CTMS only, from the committed
 - [x] Tests run the real graph with a scripted planner/synthesizer and in-memory data; live smoke test opt-in (`make smoke`)
 
 **Done when:** demo questions 1–3 are answered end to end through the subgraph.
+
+**Result (live, Claude Sonnet 5.5):** Q1 took 2 planning rounds (find_studies, then study_sites for both studies in parallel) and listed 18 sites with their primary CRA. Q2 ran one search per source and cited SOP-MON-001 §3 and ICH E6 §3.11.4. Q3 combined site_details + backup_cras_for_site with the SOP rule (78 days > 8 weeks, under the 12-week escalation trigger) and named Ana Ruiz as backup.
 
 ### Stage 5 — MCP action server
 - [ ] FastMCP server (streamable HTTP) with `schedule_monitoring_visit`, `log_protocol_deviation`, `assign_cra`

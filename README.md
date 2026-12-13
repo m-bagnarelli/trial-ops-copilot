@@ -11,7 +11,7 @@ The agent decides on its own which route to take: there is no keyword or if/else
 > the public [ClinicalTrials.gov](https://clinicaltrials.gov) registry; every person in the data
 > (CRAs, investigators) is fictional.
 
-**Status:** Stage 4 (knowledge subgraph) built; live check pending. See [docs/ROADMAP.md](docs/ROADMAP.md) and [evals/reports/](evals/reports/rag_retrieval.md).
+**Status:** Stage 4 (knowledge subgraph) done. See [docs/ROADMAP.md](docs/ROADMAP.md) and [evals/reports/](evals/reports/rag_retrieval.md).
 
 ## Quick start
 
