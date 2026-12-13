@@ -1,0 +1,3044 @@
+[
+  {
+    "nct_id": "NCT04718103",
+    "title": "A Study of GSK3511294 (Depemokimab) in Participants With Severe Asthma With an Eosinophilic Phenotype",
+    "sponsor": "GlaxoSmithKline",
+    "status": "COMPLETED",
+    "phases": [
+      "PHASE3"
+    ],
+    "enrollment": 397,
+    "start_date": "2021-02-04",
+    "completion_date": "2024-04-11",
+    "conditions": [
+      "Asthma"
+    ],
+    "interventions": [
+      {
+        "name": "GSK3511294",
+        "type": "BIOLOGICAL"
+      },
+      {
+        "name": "Placebo",
+        "type": "BIOLOGICAL"
+      }
+    ],
+    "sites": [
+      {
+        "site_key": "9767c9034f3a",
+        "facility": "GSK Investigational Site",
+        "city": "Gdansk",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0116"
+      },
+      {
+        "site_key": "e6888af02970",
+        "facility": "GSK Investigational Site",
+        "city": "Krakow",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0131"
+      },
+      {
+        "site_key": "6d8333ed0493",
+        "facility": "GSK Investigational Site",
+        "city": "Krakow",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0126"
+      },
+      {
+        "site_key": "32b9607e4031",
+        "facility": "GSK Investigational Site",
+        "city": "Ostrowiec Świętokrzyski",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0142"
+      },
+      {
+        "site_key": "238c2a131787",
+        "facility": "GSK Investigational Site",
+        "city": "Rzeszów",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0149"
+      },
+      {
+        "site_key": "bddb8ea63e60",
+        "facility": "GSK Investigational Site",
+        "city": "Strzelce Opolskie",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0158"
+      },
+      {
+        "site_key": "bfeffa4947a9",
+        "facility": "GSK Investigational Site",
+        "city": "Wroclaw",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0163"
+      },
+      {
+        "site_key": "0731f474be7a",
+        "facility": "GSK Investigational Site",
+        "city": "Almería",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0168"
+      },
+      {
+        "site_key": "aaae6c6696af",
+        "facility": "GSK Investigational Site",
+        "city": "Badalona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0173"
+      },
+      {
+        "site_key": "4a3d071ea993",
+        "facility": "GSK Investigational Site",
+        "city": "Barcelona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0177"
+      },
+      {
+        "site_key": "fe12049692fa",
+        "facility": "GSK Investigational Site",
+        "city": "Barcelona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0200"
+      },
+      {
+        "site_key": "3b535090933e",
+        "facility": "GSK Investigational Site",
+        "city": "Bilbao",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0209"
+      },
+      {
+        "site_key": "103190f8441e",
+        "facility": "GSK Investigational Site",
+        "city": "Girona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0214"
+      },
+      {
+        "site_key": "46d81289cc35",
+        "facility": "GSK Investigational Site",
+        "city": "Jerez de la Frontera",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0223"
+      },
+      {
+        "site_key": "1a5e07562b34",
+        "facility": "GSK Investigational Site",
+        "city": "La Laguna Santa Cruz",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0225"
+      },
+      {
+        "site_key": "2b2380951ec9",
+        "facility": "GSK Investigational Site",
+        "city": "Madrid",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0235"
+      },
+      {
+        "site_key": "48f9817d3a95",
+        "facility": "GSK Investigational Site",
+        "city": "Madrid",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0238"
+      },
+      {
+        "site_key": "9722c9c8072e",
+        "facility": "GSK Investigational Site",
+        "city": "Málaga",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0263"
+      },
+      {
+        "site_key": "c7f85b108b2b",
+        "facility": "GSK Investigational Site",
+        "city": "Pozuelo de AlarcOn Madr",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0279"
+      },
+      {
+        "site_key": "8045fe31123b",
+        "facility": "GSK Investigational Site",
+        "city": "Santander",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0285"
+      },
+      {
+        "site_key": "97d569cb3f5c",
+        "facility": "GSK Investigational Site",
+        "city": "Santiago de Compostela",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0291"
+      },
+      {
+        "site_key": "9267cfdb4430",
+        "facility": "GSK Investigational Site",
+        "city": "Valencia",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0298"
+      },
+      {
+        "site_key": "2af75452ce6c",
+        "facility": "GSK Investigational Site",
+        "city": "Zaragoza",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0311"
+      }
+    ]
+  },
+  {
+    "nct_id": "NCT04718389",
+    "title": "A Study of GSK3511294 (Depemokimab) Compared With Mepolizumab or Benralizumab in Participants With Severe Asthma With an Eosinophilic Phenotype",
+    "sponsor": "GlaxoSmithKline",
+    "status": "COMPLETED",
+    "phases": [
+      "PHASE3"
+    ],
+    "enrollment": 1717,
+    "start_date": "2021-01-26",
+    "completion_date": "2025-09-14",
+    "conditions": [
+      "Asthma"
+    ],
+    "interventions": [
+      {
+        "name": "GSK3511294 (Depemokimab)",
+        "type": "BIOLOGICAL"
+      },
+      {
+        "name": "Mepolizumab",
+        "type": "BIOLOGICAL"
+      },
+      {
+        "name": "Benralizumab",
+        "type": "BIOLOGICAL"
+      },
+      {
+        "name": "Placebo",
+        "type": "BIOLOGICAL"
+      },
+      {
+        "name": "Standard of care (SoC)",
+        "type": "DRUG"
+      },
+      {
+        "name": "Pre-filled Syringes (PFS)",
+        "type": "DEVICE"
+      }
+    ],
+    "sites": [
+      {
+        "site_key": "62fd71dd05d4",
+        "facility": "GSK Investigational Site",
+        "city": "Alcorcón",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0167"
+      },
+      {
+        "site_key": "71037a51a41a",
+        "facility": "GSK Investigational Site",
+        "city": "Almería",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0169"
+      },
+      {
+        "site_key": "74a19f4d3347",
+        "facility": "GSK Investigational Site",
+        "city": "Badalona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0172"
+      },
+      {
+        "site_key": "88afe99d3bd8",
+        "facility": "GSK Investigational Site",
+        "city": "Barcelona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0186"
+      },
+      {
+        "site_key": "3c837723551d",
+        "facility": "GSK Investigational Site",
+        "city": "Barcelona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0176"
+      },
+      {
+        "site_key": "5ecf9a566df8",
+        "facility": "GSK Investigational Site",
+        "city": "Barcelona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0183"
+      },
+      {
+        "site_key": "1869cba58c6f",
+        "facility": "GSK Investigational Site",
+        "city": "Barcelona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0174"
+      },
+      {
+        "site_key": "adc3c26483d0",
+        "facility": "GSK Investigational Site",
+        "city": "Barcelona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0192"
+      },
+      {
+        "site_key": "b4a4c0dfcc8b",
+        "facility": "GSK Investigational Site",
+        "city": "Barcelona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0194"
+      },
+      {
+        "site_key": "d68a5037a871",
+        "facility": "GSK Investigational Site",
+        "city": "Benalmádena",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0207"
+      },
+      {
+        "site_key": "a0c54e792a1e",
+        "facility": "GSK Investigational Site",
+        "city": "Bilbao",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0210"
+      },
+      {
+        "site_key": "a435fdac8e76",
+        "facility": "GSK Investigational Site",
+        "city": "Granada",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0219"
+      },
+      {
+        "site_key": "1bff19056cf9",
+        "facility": "GSK Investigational Site",
+        "city": "Jerez de la Frontera",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0220"
+      },
+      {
+        "site_key": "78680deddace",
+        "facility": "GSK Investigational Site",
+        "city": "La Laguna Santa Cruz",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0226"
+      },
+      {
+        "site_key": "f710fa728fe4",
+        "facility": "GSK Investigational Site",
+        "city": "MErida Badajoz",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0228"
+      },
+      {
+        "site_key": "1c55c0980e2c",
+        "facility": "GSK Investigational Site",
+        "city": "Madrid",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0233"
+      },
+      {
+        "site_key": "4c9d1193164d",
+        "facility": "GSK Investigational Site",
+        "city": "Madrid",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0239"
+      },
+      {
+        "site_key": "f5ada3f59f7d",
+        "facility": "GSK Investigational Site",
+        "city": "Madrid",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0254"
+      },
+      {
+        "site_key": "b01b99632761",
+        "facility": "GSK Investigational Site",
+        "city": "Madrid",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0248"
+      },
+      {
+        "site_key": "468fbe9d93cc",
+        "facility": "GSK Investigational Site",
+        "city": "Málaga",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0262"
+      },
+      {
+        "site_key": "6defc814fca5",
+        "facility": "GSK Investigational Site",
+        "city": "Pamplona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0272"
+      },
+      {
+        "site_key": "10bdac1f7f51",
+        "facility": "GSK Investigational Site",
+        "city": "Pozuelo de AlarcOn Madr",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0276"
+      },
+      {
+        "site_key": "3a8a598e12be",
+        "facility": "GSK Investigational Site",
+        "city": "Salamanca",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0281"
+      },
+      {
+        "site_key": "970650a4b16c",
+        "facility": "GSK Investigational Site",
+        "city": "Santander",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0286"
+      },
+      {
+        "site_key": "86d454747314",
+        "facility": "GSK Investigational Site",
+        "city": "Santiago de Compostela",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0290"
+      },
+      {
+        "site_key": "ad502e900da3",
+        "facility": "GSK Investigational Site",
+        "city": "Valencia",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0300"
+      },
+      {
+        "site_key": "98c0eab2e1b1",
+        "facility": "GSK Investigational Site",
+        "city": "Valencia",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0299"
+      },
+      {
+        "site_key": "1966d681608d",
+        "facility": "GSK Investigational Site",
+        "city": "Via-Real CastellOn",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0309"
+      },
+      {
+        "site_key": "564cfe24871e",
+        "facility": "GSK Investigational Site",
+        "city": "Vitoria-Gasteiz",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0310"
+      },
+      {
+        "site_key": "3703dcc461d6",
+        "facility": "GSK Investigational Site",
+        "city": "Zaragoza",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0312"
+      }
+    ]
+  },
+  {
+    "nct_id": "NCT04719832",
+    "title": "Placebo-controlled Efficacy and Safety Study of GSK3511294 (Depemokimab) in Participants With Severe Asthma With an Eosinophilic Phenotype",
+    "sponsor": "GlaxoSmithKline",
+    "status": "COMPLETED",
+    "phases": [
+      "PHASE3"
+    ],
+    "enrollment": 395,
+    "start_date": "2021-03-17",
+    "completion_date": "2023-11-21",
+    "conditions": [
+      "Asthma"
+    ],
+    "interventions": [
+      {
+        "name": "GSK3511294 (Depemokimab)",
+        "type": "BIOLOGICAL"
+      },
+      {
+        "name": "Placebo",
+        "type": "DRUG"
+      }
+    ],
+    "sites": [
+      {
+        "site_key": "4c5330e1463c",
+        "facility": "GSK Investigational Site",
+        "city": "Kielce",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0123"
+      },
+      {
+        "site_key": "c9acfd137694",
+        "facility": "GSK Investigational Site",
+        "city": "Krakow",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0129"
+      },
+      {
+        "site_key": "969a8c8446dd",
+        "facility": "GSK Investigational Site",
+        "city": "Lodz",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0135"
+      },
+      {
+        "site_key": "36ccbc73b552",
+        "facility": "GSK Investigational Site",
+        "city": "Lublin",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0137"
+      },
+      {
+        "site_key": "55ab50db01d4",
+        "facility": "GSK Investigational Site",
+        "city": "Strzelce Opolskie",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0156"
+      },
+      {
+        "site_key": "b3e7c36a4d83",
+        "facility": "GSK Investigational Site",
+        "city": "Tarnów",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0160"
+      },
+      {
+        "site_key": "d8aee1bb4faa",
+        "facility": "GSK Investigational Site",
+        "city": "Wroclaw",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0164"
+      },
+      {
+        "site_key": "399dbf1680a8",
+        "facility": "GSK Investigational Site",
+        "city": "Wroclaw",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0162"
+      },
+      {
+        "site_key": "5bf068cdcf7a",
+        "facility": "GSK Investigational Site",
+        "city": "Barcelona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0181"
+      },
+      {
+        "site_key": "880ada3c7f30",
+        "facility": "GSK Investigational Site",
+        "city": "Barcelona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0185"
+      },
+      {
+        "site_key": "201b40e2ead9",
+        "facility": "GSK Investigational Site",
+        "city": "Benalmádena",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0202"
+      },
+      {
+        "site_key": "093719832c44",
+        "facility": "GSK Investigational Site",
+        "city": "Girona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0213"
+      },
+      {
+        "site_key": "152bc8e85081",
+        "facility": "GSK Investigational Site",
+        "city": "Granada",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0217"
+      },
+      {
+        "site_key": "5e1c919e1cc8",
+        "facility": "GSK Investigational Site",
+        "city": "Madrid",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0240"
+      },
+      {
+        "site_key": "31465f0bd505",
+        "facility": "GSK Investigational Site",
+        "city": "Palma de Mallorca",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0266"
+      },
+      {
+        "site_key": "2b97f70ed2f5",
+        "facility": "GSK Investigational Site",
+        "city": "Santa Cruz de Tenerife",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0282"
+      },
+      {
+        "site_key": "c75f1d515877",
+        "facility": "GSK Investigational Site",
+        "city": "Valencia",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0304"
+      },
+      {
+        "site_key": "c1f9efe6ca40",
+        "facility": "GSK Investigational Site",
+        "city": "Valencia",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0303"
+      }
+    ]
+  },
+  {
+    "nct_id": "NCT05243680",
+    "title": "An Open-Label Extension Study of GSK3511294 (Depemokimab) in Participants Who Were Previously Enrolled in 206713 (NCT04719832) or 213744 (NCT04718103)",
+    "sponsor": "GlaxoSmithKline",
+    "status": "COMPLETED",
+    "phases": [
+      "PHASE3"
+    ],
+    "enrollment": 641,
+    "start_date": "2022-03-01",
+    "completion_date": "2025-05-19",
+    "conditions": [
+      "Asthma"
+    ],
+    "interventions": [
+      {
+        "name": "GSK3511294 (Depemokimab)",
+        "type": "BIOLOGICAL"
+      }
+    ],
+    "sites": [
+      {
+        "site_key": "9ea411e31856",
+        "facility": "GSK Investigational Site",
+        "city": "Gdansk",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0117"
+      },
+      {
+        "site_key": "54c75a4dccf3",
+        "facility": "GSK Investigational Site",
+        "city": "Kielce",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0124"
+      },
+      {
+        "site_key": "ff0519397f44",
+        "facility": "GSK Investigational Site",
+        "city": "Krakow",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0132"
+      },
+      {
+        "site_key": "85541456a83e",
+        "facility": "GSK Investigational Site",
+        "city": "Krakow",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0128"
+      },
+      {
+        "site_key": "6eff921cd3c8",
+        "facility": "GSK Investigational Site",
+        "city": "Lodz",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0134"
+      },
+      {
+        "site_key": "745691aa11fe",
+        "facility": "GSK Investigational Site",
+        "city": "Lublin",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0138"
+      },
+      {
+        "site_key": "20f8a185f856",
+        "facility": "GSK Investigational Site",
+        "city": "Ostrowiec Świętokrzyski",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0141"
+      },
+      {
+        "site_key": "3a3c24fcc045",
+        "facility": "GSK Investigational Site",
+        "city": "Rzeszów",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0151"
+      },
+      {
+        "site_key": "74e0e01fc68e",
+        "facility": "GSK Investigational Site",
+        "city": "Strzelce Opolskie",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0157"
+      },
+      {
+        "site_key": "90fd03e6fa2f",
+        "facility": "GSK Investigational Site",
+        "city": "Barcelona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0188"
+      },
+      {
+        "site_key": "0693bf1946c0",
+        "facility": "GSK Investigational Site",
+        "city": "Benalmádena",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0201"
+      },
+      {
+        "site_key": "671cdb36ff92",
+        "facility": "GSK Investigational Site",
+        "city": "Girona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0216"
+      },
+      {
+        "site_key": "5d3bf842bac4",
+        "facility": "GSK Investigational Site",
+        "city": "Granada",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0218"
+      },
+      {
+        "site_key": "cd8accd864f3",
+        "facility": "GSK Investigational Site",
+        "city": "Madrid",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0250"
+      },
+      {
+        "site_key": "89f42aeec940",
+        "facility": "GSK Investigational Site",
+        "city": "Madrid",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0244"
+      },
+      {
+        "site_key": "dfb56dc1ebe0",
+        "facility": "GSK Investigational Site",
+        "city": "Palma de Mallorca",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0270"
+      },
+      {
+        "site_key": "b7c95cb2f377",
+        "facility": "GSK Investigational Site",
+        "city": "Pozuelo de AlarcOn Madr",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0278"
+      },
+      {
+        "site_key": "504c38028d51",
+        "facility": "GSK Investigational Site",
+        "city": "Santiago de Compostela",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0289"
+      },
+      {
+        "site_key": "275cf7f78f2d",
+        "facility": "GSK Investigational Site",
+        "city": "Valencia",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0296"
+      },
+      {
+        "site_key": "572bd9f0d67f",
+        "facility": "GSK Investigational Site",
+        "city": "Zaragoza",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0313"
+      }
+    ]
+  },
+  {
+    "nct_id": "NCT05274750",
+    "title": "Efficacy and Safety of Depemokimab (GSK3511294) in Participants With Chronic Rhinosinusitis With Nasal Polyps",
+    "sponsor": "GlaxoSmithKline",
+    "status": "COMPLETED",
+    "phases": [
+      "PHASE3"
+    ],
+    "enrollment": 276,
+    "start_date": "2022-04-22",
+    "completion_date": "2024-08-27",
+    "conditions": [
+      "Nasal Polyps"
+    ],
+    "interventions": [
+      {
+        "name": "Depemokimab (GSK3511294)",
+        "type": "BIOLOGICAL"
+      },
+      {
+        "name": "Placebo",
+        "type": "DRUG"
+      }
+    ],
+    "sites": [
+      {
+        "site_key": "81afb9dc904d",
+        "facility": "GSK Investigational Site",
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0013"
+      },
+      {
+        "site_key": "ad0d27d7b950",
+        "facility": "GSK Investigational Site",
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0019"
+      },
+      {
+        "site_key": "f56ce79a87bc",
+        "facility": "GSK Investigational Site",
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0025"
+      },
+      {
+        "site_key": "65188e966223",
+        "facility": "GSK Investigational Site",
+        "city": "Ciudad Autonoma de Bueno",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0030"
+      },
+      {
+        "site_key": "56a6e5746d9c",
+        "facility": "GSK Investigational Site",
+        "city": "Florida",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0042"
+      },
+      {
+        "site_key": "074ccd947f62",
+        "facility": "GSK Investigational Site",
+        "city": "La Plata",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0045"
+      },
+      {
+        "site_key": "6c46f1029d81",
+        "facility": "GSK Investigational Site",
+        "city": "Mar del Plata",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0056"
+      },
+      {
+        "site_key": "a523390cb924",
+        "facility": "GSK Investigational Site",
+        "city": "Mendoza",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0067"
+      },
+      {
+        "site_key": "63d69f62a45a",
+        "facility": "GSK Investigational Site",
+        "city": "Mendoza",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0065"
+      },
+      {
+        "site_key": "b006d022aad2",
+        "facility": "GSK Investigational Site",
+        "city": "Rosario",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0079"
+      },
+      {
+        "site_key": "7f6b2b9042fc",
+        "facility": "GSK Investigational Site",
+        "city": "Barcelona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0184"
+      },
+      {
+        "site_key": "8c7b148a6747",
+        "facility": "GSK Investigational Site",
+        "city": "Barcelona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0187"
+      },
+      {
+        "site_key": "24b72c98b9ae",
+        "facility": "GSK Investigational Site",
+        "city": "Jerez de la Frontera",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0221"
+      },
+      {
+        "site_key": "dcf75e0ebccb",
+        "facility": "GSK Investigational Site",
+        "city": "Madrid",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0252"
+      },
+      {
+        "site_key": "99ef6c70b810",
+        "facility": "GSK Investigational Site",
+        "city": "Madrid",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0247"
+      },
+      {
+        "site_key": "6469fa06e0a5",
+        "facility": "GSK Investigational Site",
+        "city": "Pamplona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0271"
+      },
+      {
+        "site_key": "bdb5c2a828fc",
+        "facility": "GSK Investigational Site",
+        "city": "Seville",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0294"
+      },
+      {
+        "site_key": "36a61ae1ac09",
+        "facility": "GSK Investigational Site",
+        "city": "Valladolid",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0306"
+      },
+      {
+        "site_key": "cfa3c0fdd7d5",
+        "facility": "GSK Investigational Site",
+        "city": "Zaragoza",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0316"
+      }
+    ]
+  },
+  {
+    "nct_id": "NCT05281523",
+    "title": "Efficacy and Safety of Depemokimab (GSK3511294) in Participants With Chronic Rhinosinusitis With Nasal Polyps (ANCHOR-2)",
+    "sponsor": "GlaxoSmithKline",
+    "status": "COMPLETED",
+    "phases": [
+      "PHASE3"
+    ],
+    "enrollment": 264,
+    "start_date": "2022-04-18",
+    "completion_date": "2024-08-06",
+    "conditions": [
+      "Nasal Polyps"
+    ],
+    "interventions": [
+      {
+        "name": "Depemokimab (GSK3511294)",
+        "type": "BIOLOGICAL"
+      },
+      {
+        "name": "Placebo",
+        "type": "DRUG"
+      }
+    ],
+    "sites": [
+      {
+        "site_key": "473012368225",
+        "facility": "GSK Investigational Site",
+        "city": "?Od?",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0106"
+      },
+      {
+        "site_key": "ea77814aebef",
+        "facility": "GSK Investigational Site",
+        "city": "Gdansk",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0118"
+      },
+      {
+        "site_key": "239a060b9e2b",
+        "facility": "GSK Investigational Site",
+        "city": "Katowice",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0121"
+      },
+      {
+        "site_key": "28c7ee3ce5f1",
+        "facility": "GSK Investigational Site",
+        "city": "Krakow",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0125"
+      },
+      {
+        "site_key": "7cfe59950c08",
+        "facility": "GSK Investigational Site",
+        "city": "Krakow",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0127"
+      },
+      {
+        "site_key": "b1a2359e122f",
+        "facility": "GSK Investigational Site",
+        "city": "Lubin",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0136"
+      },
+      {
+        "site_key": "d1be87bca093",
+        "facility": "GSK Investigational Site",
+        "city": "Nadarzyn",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0139"
+      },
+      {
+        "site_key": "cf8166c8b997",
+        "facility": "GSK Investigational Site",
+        "city": "Poznan",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0146"
+      },
+      {
+        "site_key": "c883e00503ce",
+        "facility": "GSK Investigational Site",
+        "city": "Strzelce Opolskie",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0159"
+      },
+      {
+        "site_key": "f9d23b1e1f45",
+        "facility": "GSK Investigational Site",
+        "city": "Barcelona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0199"
+      },
+      {
+        "site_key": "5ca259cf6725",
+        "facility": "GSK Investigational Site",
+        "city": "Barcelona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0182"
+      },
+      {
+        "site_key": "5465ffd72158",
+        "facility": "GSK Investigational Site",
+        "city": "Barcelona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0180"
+      },
+      {
+        "site_key": "ba910012980a",
+        "facility": "GSK Investigational Site",
+        "city": "Barcelona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0196"
+      },
+      {
+        "site_key": "d1c4aa90a6d0",
+        "facility": "GSK Investigational Site",
+        "city": "Jerez de la Frontera",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0224"
+      },
+      {
+        "site_key": "e9cb98831ba1",
+        "facility": "GSK Investigational Site",
+        "city": "Madrid",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0253"
+      },
+      {
+        "site_key": "1754e1b800ac",
+        "facility": "GSK Investigational Site",
+        "city": "Madrid",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0232"
+      },
+      {
+        "site_key": "ce25e3310da6",
+        "facility": "GSK Investigational Site",
+        "city": "Madrid",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0251"
+      },
+      {
+        "site_key": "aeee92b88b62",
+        "facility": "GSK Investigational Site",
+        "city": "Pamplona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0273"
+      },
+      {
+        "site_key": "db2f880a7183",
+        "facility": "GSK Investigational Site",
+        "city": "Santander",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0288"
+      },
+      {
+        "site_key": "9a0b9b35fece",
+        "facility": "GSK Investigational Site",
+        "city": "Seville",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0292"
+      },
+      {
+        "site_key": "e349eaaf377c",
+        "facility": "GSK Investigational Site",
+        "city": "Valladolid",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0308"
+      },
+      {
+        "site_key": "c5d34fa95429",
+        "facility": "GSK Investigational Site",
+        "city": "Zaragoza",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0315"
+      }
+    ]
+  },
+  {
+    "nct_id": "NCT05757102",
+    "title": "A Study to Compare the Efficacy, Safety and Tolerability of FF/UMEC/VI With FF/VI in 12-17-year-olds With Asthma",
+    "sponsor": "GlaxoSmithKline",
+    "status": "ACTIVE_NOT_RECRUITING",
+    "phases": [
+      "PHASE3"
+    ],
+    "enrollment": 138,
+    "start_date": "2023-04-24",
+    "completion_date": "2027-01-28",
+    "conditions": [
+      "Asthma"
+    ],
+    "interventions": [
+      {
+        "name": "FF/UMEC/VI",
+        "type": "DRUG"
+      },
+      {
+        "name": "ELLIPTA",
+        "type": "DEVICE"
+      },
+      {
+        "name": "FF/VI",
+        "type": "DRUG"
+      }
+    ],
+    "sites": [
+      {
+        "site_key": "fc5c0283b3d8",
+        "facility": "GSK Investigational Site",
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0028"
+      },
+      {
+        "site_key": "70a7a650f299",
+        "facility": "GSK Investigational Site",
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0011"
+      },
+      {
+        "site_key": "3917bd3e60f1",
+        "facility": "GSK Investigational Site",
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0006"
+      },
+      {
+        "site_key": "702c7a1d3289",
+        "facility": "GSK Investigational Site",
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0010"
+      },
+      {
+        "site_key": "b7c176c49536",
+        "facility": "GSK Investigational Site",
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0020"
+      },
+      {
+        "site_key": "11677e220ef9",
+        "facility": "GSK Investigational Site",
+        "city": "Córdoba",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0035"
+      },
+      {
+        "site_key": "49fb6386563b",
+        "facility": "GSK Investigational Site",
+        "city": "Córdoba",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0038"
+      },
+      {
+        "site_key": "9a2370d41554",
+        "facility": "GSK Investigational Site",
+        "city": "Lanus",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0048"
+      },
+      {
+        "site_key": "ed052f784fce",
+        "facility": "GSK Investigational Site",
+        "city": "Lobos",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0050"
+      },
+      {
+        "site_key": "18f3c29f931f",
+        "facility": "GSK Investigational Site",
+        "city": "Lujan de Cuyo",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0053"
+      },
+      {
+        "site_key": "ee9b81bc2518",
+        "facility": "GSK Investigational Site",
+        "city": "Mar del Plata",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0059"
+      },
+      {
+        "site_key": "6f998d0ff0ca",
+        "facility": "GSK Investigational Site",
+        "city": "Rosario",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0077"
+      },
+      {
+        "site_key": "a9a79241a409",
+        "facility": "GSK Investigational Site",
+        "city": "Rosario Provincia de Santa FE",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0083"
+      },
+      {
+        "site_key": "e44a56eb1cba",
+        "facility": "GSK Investigational Site",
+        "city": "San Miguel de Tucumán",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0095"
+      },
+      {
+        "site_key": "2805a7b2baea",
+        "facility": "GSK Investigational Site",
+        "city": "Santa Fe",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0097"
+      },
+      {
+        "site_key": "f6167e0f24e6",
+        "facility": "GSK Investigational Site",
+        "city": "Guadalajara",
+        "country": "Mexico",
+        "status": null,
+        "site_code": "0103"
+      },
+      {
+        "site_key": "c2ce123d4d6c",
+        "facility": "GSK Investigational Site",
+        "city": "Monterrey",
+        "country": "Mexico",
+        "status": null,
+        "site_code": "0104"
+      },
+      {
+        "site_key": "61a7066f4d29",
+        "facility": "GSK Investigational Site",
+        "city": "San Juan del Río",
+        "country": "Mexico",
+        "status": null,
+        "site_code": "0105"
+      }
+    ]
+  },
+  {
+    "nct_id": "NCT06041386",
+    "title": "REIMAGINE - Real World EvaluatIon of Mepolizumab in Severe Asthma achievinG on Treatment clinIcal remissioN, a prospEctive Study",
+    "sponsor": "GlaxoSmithKline",
+    "status": "ACTIVE_NOT_RECRUITING",
+    "phases": [
+      "PHASE4"
+    ],
+    "enrollment": 177,
+    "start_date": "2024-03-20",
+    "completion_date": "2027-03-31",
+    "conditions": [
+      "Asthma"
+    ],
+    "interventions": [
+      {
+        "name": "Mepolizumab",
+        "type": "DRUG"
+      },
+      {
+        "name": "Spirometry",
+        "type": "OTHER"
+      }
+    ],
+    "sites": [
+      {
+        "site_key": "f01b25bacd60",
+        "facility": "GSK Investigational Site",
+        "city": "?Od?",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0107"
+      },
+      {
+        "site_key": "6c15e67c389f",
+        "facility": "GSK Investigational Site",
+        "city": "Gdansk",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0115"
+      },
+      {
+        "site_key": "54b556b1830f",
+        "facility": "GSK Investigational Site",
+        "city": "Lodz",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0133"
+      },
+      {
+        "site_key": "de07779f6880",
+        "facility": "GSK Investigational Site",
+        "city": "Barcelona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0198"
+      },
+      {
+        "site_key": "3121363cbd21",
+        "facility": "GSK Investigational Site",
+        "city": "Girona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0215"
+      },
+      {
+        "site_key": "b4cb367ccf5f",
+        "facility": "GSK Investigational Site",
+        "city": "Valencia",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0302"
+      }
+    ]
+  },
+  {
+    "nct_id": "NCT06261957",
+    "title": "A Study to Assess and Compare Safety and Tolerability of 3 Months Treatment With Salbutamol Administered Via MDI Containing Propellant HFA-152a or HFA-134a in Participants ≥ 18 Years of Age With Asthma",
+    "sponsor": "GlaxoSmithKline",
+    "status": "COMPLETED",
+    "phases": [
+      "PHASE3"
+    ],
+    "enrollment": 471,
+    "start_date": "2024-05-31",
+    "completion_date": "2025-09-02",
+    "conditions": [
+      "Asthma"
+    ],
+    "interventions": [
+      {
+        "name": "Salbutamol HFA-134a",
+        "type": "DRUG"
+      },
+      {
+        "name": "Salbutamol HFA-152a",
+        "type": "DRUG"
+      }
+    ],
+    "sites": [
+      {
+        "site_key": "a967f0e44bd6",
+        "facility": "GSK Investigational Site",
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0017"
+      },
+      {
+        "site_key": "9c9397189af3",
+        "facility": "GSK Investigational Site",
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0014"
+      },
+      {
+        "site_key": "a95c3ee18115",
+        "facility": "GSK Investigational Site",
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0016"
+      },
+      {
+        "site_key": "9e091f768414",
+        "facility": "GSK Investigational Site",
+        "city": "La Plata",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0047"
+      },
+      {
+        "site_key": "bba522dc4887",
+        "facility": "GSK Investigational Site",
+        "city": "Mendoza",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0069"
+      },
+      {
+        "site_key": "3d32272fec1f",
+        "facility": "GSK Investigational Site",
+        "city": "Bialystok",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0108"
+      },
+      {
+        "site_key": "d69717cef17f",
+        "facility": "GSK Investigational Site",
+        "city": "Bielsko-Biala",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0111"
+      },
+      {
+        "site_key": "0594a18d6076",
+        "facility": "GSK Investigational Site",
+        "city": "Chorzów",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0113"
+      },
+      {
+        "site_key": "02a1a2c84043",
+        "facility": "GSK Investigational Site",
+        "city": "Elblag",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0114"
+      },
+      {
+        "site_key": "a8e4e8e35cde",
+        "facility": "GSK Investigational Site",
+        "city": "Katowice",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0122"
+      },
+      {
+        "site_key": "031a51790417",
+        "facility": "GSK Investigational Site",
+        "city": "Ostrowiec Świętokrzyski",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0140"
+      },
+      {
+        "site_key": "1a99bc385645",
+        "facility": "GSK Investigational Site",
+        "city": "Płock",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0148"
+      },
+      {
+        "site_key": "dfc440bcc13f",
+        "facility": "GSK Investigational Site",
+        "city": "Tarnów",
+        "country": "Poland",
+        "status": null,
+        "site_code": "0161"
+      },
+      {
+        "site_key": "afe84396a3d5",
+        "facility": "GSK Investigational Site",
+        "city": "Barcelona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0193"
+      },
+      {
+        "site_key": "25cf372a3c5d",
+        "facility": "GSK Investigational Site",
+        "city": "Barcelona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0175"
+      },
+      {
+        "site_key": "c8882b839197",
+        "facility": "GSK Investigational Site",
+        "city": "Benalmádena",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0205"
+      },
+      {
+        "site_key": "96e9c19d6e1e",
+        "facility": "GSK Investigational Site",
+        "city": "Madrid",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0245"
+      },
+      {
+        "site_key": "fbff6b558ed8",
+        "facility": "GSK Investigational Site",
+        "city": "Madrid",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0255"
+      },
+      {
+        "site_key": "991ff31f4f00",
+        "facility": "GSK Investigational Site",
+        "city": "Madrid",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0246"
+      },
+      {
+        "site_key": "8d2f686c6250",
+        "facility": "GSK Investigational Site",
+        "city": "Marbella",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0257"
+      },
+      {
+        "site_key": "621764f39d41",
+        "facility": "GSK Investigational Site",
+        "city": "Pozuelo de AlarcOn Madr",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0277"
+      }
+    ]
+  },
+  {
+    "nct_id": "NCT06372496",
+    "title": "Pragmatic Open - Label Randomized Clinical Trial of FF/UMEC/VI vs Non-ellipta Usual Care ICS-LABA for Adult Participants With Uncontrolled Asthma",
+    "sponsor": "GlaxoSmithKline",
+    "status": "ACTIVE_NOT_RECRUITING",
+    "phases": [
+      "PHASE4"
+    ],
+    "enrollment": 1358,
+    "start_date": "2024-04-16",
+    "completion_date": "2027-06-14",
+    "conditions": [
+      "Asthma"
+    ],
+    "interventions": [
+      {
+        "name": "Fluticasone furoate/umeclidinium bromide/vilanterol trifenatate",
+        "type": "DRUG"
+      },
+      {
+        "name": "Inhaled corticosteroids/long-acting beta-2 agonists",
+        "type": "DRUG"
+      }
+    ],
+    "sites": [
+      {
+        "site_key": "e6df63c20aa6",
+        "facility": "GSK Investigational Site",
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0023"
+      },
+      {
+        "site_key": "7f66529d83a5",
+        "facility": "GSK Investigational Site",
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0012"
+      },
+      {
+        "site_key": "9f6f7d51f17d",
+        "facility": "GSK Investigational Site",
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0015"
+      },
+      {
+        "site_key": "c9cb5f9df207",
+        "facility": "GSK Investigational Site",
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0021"
+      },
+      {
+        "site_key": "de13609f9472",
+        "facility": "GSK Investigational Site",
+        "city": "Ciudad Autonoma de Buenos Aire",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0033"
+      },
+      {
+        "site_key": "b4e60524bcd1",
+        "facility": "GSK Investigational Site",
+        "city": "Concepción del Uruguay",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0034"
+      },
+      {
+        "site_key": "1be4ec7c0ee6",
+        "facility": "GSK Investigational Site",
+        "city": "Córdoba",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0036"
+      },
+      {
+        "site_key": "115886571c1c",
+        "facility": "GSK Investigational Site",
+        "city": "Formosa",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0043"
+      },
+      {
+        "site_key": "1894cfbdfc23",
+        "facility": "GSK Investigational Site",
+        "city": "Lujan de Cuyo",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0052"
+      },
+      {
+        "site_key": "16550ea5380f",
+        "facility": "GSK Investigational Site",
+        "city": "Luján",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0055"
+      },
+      {
+        "site_key": "ca2b969cb478",
+        "facility": "GSK Investigational Site",
+        "city": "Mar del Plata",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0057"
+      },
+      {
+        "site_key": "8e8fbc79d9d0",
+        "facility": "GSK Investigational Site",
+        "city": "Mendoza",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0066"
+      },
+      {
+        "site_key": "33f5e5fe6a7f",
+        "facility": "GSK Investigational Site",
+        "city": "Mendoza",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0062"
+      },
+      {
+        "site_key": "46ea068aa3c0",
+        "facility": "GSK Investigational Site",
+        "city": "Mendoza",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0064"
+      },
+      {
+        "site_key": "708a37ed9c6e",
+        "facility": "GSK Investigational Site",
+        "city": "Quilmes",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0073"
+      },
+      {
+        "site_key": "581c4a18ee93",
+        "facility": "GSK Investigational Site",
+        "city": "Rosario",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0076"
+      },
+      {
+        "site_key": "c3c2b3aac2a7",
+        "facility": "GSK Investigational Site",
+        "city": "Rosario",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0081"
+      },
+      {
+        "site_key": "ba1a72cabb0a",
+        "facility": "GSK Investigational Site",
+        "city": "Rosario",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0080"
+      },
+      {
+        "site_key": "6188d16b7c21",
+        "facility": "GSK Investigational Site",
+        "city": "San Juan Bautista",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0086"
+      },
+      {
+        "site_key": "518348ec67bf",
+        "facility": "GSK Investigational Site",
+        "city": "San Miguel de Tucumán",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0090"
+      },
+      {
+        "site_key": "288fab15cd18",
+        "facility": "GSK Investigational Site",
+        "city": "Santa Fe",
+        "country": "Argentina",
+        "status": null,
+        "site_code": "0098"
+      }
+    ]
+  },
+  {
+    "nct_id": "NCT06748053",
+    "title": "A Dose Finding Study With an Anti-TSLP Antibody (GSK5784283) in Adults Aged 18 to 75 Years of Age With Uncontrolled Asthma",
+    "sponsor": "GlaxoSmithKline",
+    "status": "ACTIVE_NOT_RECRUITING",
+    "phases": [
+      "PHASE2"
+    ],
+    "enrollment": 307,
+    "start_date": "2025-02-10",
+    "completion_date": "2027-09-09",
+    "conditions": [
+      "Asthma"
+    ],
+    "interventions": [
+      {
+        "name": "GSK5784283",
+        "type": "DRUG"
+      },
+      {
+        "name": "Placebo",
+        "type": "DRUG"
+      }
+    ],
+    "sites": [
+      {
+        "site_key": "e0cb8dfdfb7c",
+        "facility": "GSK Investigational Site",
+        "city": "Alcorcon Madrid",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0166"
+      },
+      {
+        "site_key": "b9e95bca20c8",
+        "facility": "GSK Investigational Site",
+        "city": "Barcelona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0195"
+      },
+      {
+        "site_key": "9cdd6afc61b7",
+        "facility": "GSK Investigational Site",
+        "city": "Barcelona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0189"
+      },
+      {
+        "site_key": "ac9abdc36cba",
+        "facility": "GSK Investigational Site",
+        "city": "Barcelona",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0191"
+      },
+      {
+        "site_key": "e67763b85405",
+        "facility": "GSK Investigational Site",
+        "city": "Benalmádena",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0208"
+      },
+      {
+        "site_key": "35a1a5bf5501",
+        "facility": "GSK Investigational Site",
+        "city": "Jerez de la Frontera",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0222"
+      },
+      {
+        "site_key": "763e9a6a52cc",
+        "facility": "GSK Investigational Site",
+        "city": "Madrid",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0241"
+      },
+      {
+        "site_key": "102a868014f9",
+        "facility": "GSK Investigational Site",
+        "city": "Madrid",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0230"
+      },
+      {
+        "site_key": "1e161d1a42dc",
+        "facility": "GSK Investigational Site",
+        "city": "Madrid",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0234"
+      },
+      {
+        "site_key": "b649193b2f8c",
+        "facility": "GSK Investigational Site",
+        "city": "Madrid",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0249"
+      },
+      {
+        "site_key": "3f667abe95db",
+        "facility": "GSK Investigational Site",
+        "city": "Madrid",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0236"
+      },
+      {
+        "site_key": "05f1ba3fccf9",
+        "facility": "GSK Investigational Site",
+        "city": "Málaga",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0259"
+      },
+      {
+        "site_key": "5cdece0d87db",
+        "facility": "GSK Investigational Site",
+        "city": "Santander",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0283"
+      },
+      {
+        "site_key": "9f4e9496a99d",
+        "facility": "GSK Investigational Site",
+        "city": "Seville",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0293"
+      },
+      {
+        "site_key": "639f0f10da3a",
+        "facility": "GSK Investigational Site",
+        "city": "Valencia",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0297"
+      },
+      {
+        "site_key": "b454a54d8ad8",
+        "facility": "GSK Investigational Site",
+        "city": "Valencia",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0301"
+      },
+      {
+        "site_key": "66ab5ea8ff61",
+        "facility": "GSK Investigational Site",
+        "city": "Zaragoza",
+        "country": "Spain",
+        "status": null,
+        "site_code": "0314"
+      }
+    ]
+  },
+  {
+    "nct_id": "NCT06959095",
+    "title": "Depemokimab as an Extended Treatment Duration Biologic in Adults With Chronic Obstructive Pulmonary Disease (COPD) and Type 2 Inflammation",
+    "sponsor": "GlaxoSmithKline",
+    "status": "RECRUITING",
+    "phases": [
+      "PHASE3"
+    ],
+    "enrollment": 981,
+    "start_date": "2025-06-20",
+    "completion_date": "2029-02-14",
+    "conditions": [
+      "Pulmonary Disease, Chronic Obstructive"
+    ],
+    "interventions": [
+      {
+        "name": "Depemokimab",
+        "type": "BIOLOGICAL"
+      },
+      {
+        "name": "Placebo",
+        "type": "DRUG"
+      }
+    ],
+    "sites": [
+      {
+        "site_key": "aac915e3de81",
+        "facility": "GSK Investigational Site",
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0018"
+      },
+      {
+        "site_key": "f4cd3b2a7f1f",
+        "facility": "GSK Investigational Site",
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0024"
+      },
+      {
+        "site_key": "4010d1cb4820",
+        "facility": "GSK Investigational Site",
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0007"
+      },
+      {
+        "site_key": "206b024ea06b",
+        "facility": "GSK Investigational Site",
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0005"
+      },
+      {
+        "site_key": "fa3206fec15a",
+        "facility": "GSK Investigational Site",
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0027"
+      },
+      {
+        "site_key": "5d631a8151c1",
+        "facility": "GSK Investigational Site",
+        "city": "Ciudad Autonoma de Bueno",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0029"
+      },
+      {
+        "site_key": "49af518ba120",
+        "facility": "GSK Investigational Site",
+        "city": "La Plata",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0046"
+      },
+      {
+        "site_key": "f8fe48beb71c",
+        "facility": "GSK Investigational Site",
+        "city": "Mar del Plata",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0060"
+      },
+      {
+        "site_key": "41aaa6e76ac4",
+        "facility": "GSK Investigational Site",
+        "city": "Mendoza",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0063"
+      },
+      {
+        "site_key": "aebedf87d89f",
+        "facility": "GSK Investigational Site",
+        "city": "Mendoza",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0068"
+      },
+      {
+        "site_key": "1e64b154e725",
+        "facility": "GSK Investigational Site",
+        "city": "Paraná",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0070"
+      },
+      {
+        "site_key": "c4b38ebbe92d",
+        "facility": "GSK Investigational Site",
+        "city": "Rosario",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0082"
+      },
+      {
+        "site_key": "e40fc31f9927",
+        "facility": "GSK Investigational Site",
+        "city": "San Juan Bautista",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0087"
+      },
+      {
+        "site_key": "dc143c22b0ed",
+        "facility": "GSK Investigational Site",
+        "city": "San Miguel de Tucumán",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0094"
+      },
+      {
+        "site_key": "f1589c356bd7",
+        "facility": "GSK Investigational Site",
+        "city": "San Miguel de Tucumán",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0096"
+      },
+      {
+        "site_key": "1fe6f59d072c",
+        "facility": "GSK Investigational Site",
+        "city": "San Miguel de Tucumán",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0089"
+      },
+      {
+        "site_key": "0b38cfd80479",
+        "facility": "GSK Investigational Site",
+        "city": "San Miguel de Tucumán",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0088"
+      },
+      {
+        "site_key": "a554a515a9a5",
+        "facility": "GSK Investigational Site",
+        "city": "Bialystok",
+        "country": "Poland",
+        "status": "RECRUITING",
+        "site_code": "0110"
+      },
+      {
+        "site_key": "4a92642408f8",
+        "facility": "GSK Investigational Site",
+        "city": "Bydgoszcz",
+        "country": "Poland",
+        "status": "RECRUITING",
+        "site_code": "0112"
+      },
+      {
+        "site_key": "ed1621b59db2",
+        "facility": "GSK Investigational Site",
+        "city": "Gdansk",
+        "country": "Poland",
+        "status": "RECRUITING",
+        "site_code": "0119"
+      },
+      {
+        "site_key": "1eb9d5204950",
+        "facility": "GSK Investigational Site",
+        "city": "Katowice",
+        "country": "Poland",
+        "status": "RECRUITING",
+        "site_code": "0120"
+      },
+      {
+        "site_key": "d9e92ec15979",
+        "facility": "GSK Investigational Site",
+        "city": "Krakow",
+        "country": "Poland",
+        "status": "RECRUITING",
+        "site_code": "0130"
+      },
+      {
+        "site_key": "0d2b2ebddf1e",
+        "facility": "GSK Investigational Site",
+        "city": "Poznan",
+        "country": "Poland",
+        "status": "RECRUITING",
+        "site_code": "0143"
+      },
+      {
+        "site_key": "e8ba1626c08f",
+        "facility": "GSK Investigational Site",
+        "city": "Poznan",
+        "country": "Poland",
+        "status": "RECRUITING",
+        "site_code": "0147"
+      },
+      {
+        "site_key": "2f67907c7e2c",
+        "facility": "GSK Investigational Site",
+        "city": "Rzeszów",
+        "country": "Poland",
+        "status": "RECRUITING",
+        "site_code": "0150"
+      },
+      {
+        "site_key": "b09fcee29c1a",
+        "facility": "GSK Investigational Site",
+        "city": "Rzeszów",
+        "country": "Poland",
+        "status": "RECRUITING",
+        "site_code": "0152"
+      },
+      {
+        "site_key": "e327be29b717",
+        "facility": "GSK Investigational Site",
+        "city": "Wroclaw",
+        "country": "Poland",
+        "status": "RECRUITING",
+        "site_code": "0165"
+      },
+      {
+        "site_key": "d19bc92c502d",
+        "facility": "GSK Investigational Site",
+        "city": "Alzira",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0171"
+      },
+      {
+        "site_key": "a56c5a85c421",
+        "facility": "GSK Investigational Site",
+        "city": "Barcelona",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0190"
+      },
+      {
+        "site_key": "d26c528c4672",
+        "facility": "GSK Investigational Site",
+        "city": "Benalmádena",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0206"
+      },
+      {
+        "site_key": "11bd087ebfa8",
+        "facility": "GSK Investigational Site",
+        "city": "Ferrol",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0211"
+      },
+      {
+        "site_key": "676d219373d5",
+        "facility": "GSK Investigational Site",
+        "city": "GaldakaoVizcaya",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0212"
+      },
+      {
+        "site_key": "7dbcd5c3f6aa",
+        "facility": "GSK Investigational Site",
+        "city": "Madrid",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0242"
+      },
+      {
+        "site_key": "124997dbc467",
+        "facility": "GSK Investigational Site",
+        "city": "Madrid",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0231"
+      },
+      {
+        "site_key": "6a3a57e25831",
+        "facility": "GSK Investigational Site",
+        "city": "Marbella",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0256"
+      },
+      {
+        "site_key": "9e112d209a93",
+        "facility": "GSK Investigational Site",
+        "city": "Marbella",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0258"
+      },
+      {
+        "site_key": "9b670d9c8c59",
+        "facility": "GSK Investigational Site",
+        "city": "Málaga",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0264"
+      },
+      {
+        "site_key": "fbcba18126f6",
+        "facility": "GSK Investigational Site",
+        "city": "Málaga",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0265"
+      },
+      {
+        "site_key": "851772690201",
+        "facility": "GSK Investigational Site",
+        "city": "Palma de Mallorca",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0267"
+      },
+      {
+        "site_key": "45d1d80d13d7",
+        "facility": "GSK Investigational Site",
+        "city": "PamplonaNavarra",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0274"
+      },
+      {
+        "site_key": "184c6063c394",
+        "facility": "GSK Investigational Site",
+        "city": "Pozuelo de Alarcón",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0280"
+      },
+      {
+        "site_key": "bc1291201d06",
+        "facility": "GSK Investigational Site",
+        "city": "Santander",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0287"
+      },
+      {
+        "site_key": "c33a56dbb161",
+        "facility": "GSK Investigational Site",
+        "city": "Seville",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0295"
+      },
+      {
+        "site_key": "d6ac4a30a4cc",
+        "facility": "GSK Investigational Site",
+        "city": "Zaragoza",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0317"
+      }
+    ]
+  },
+  {
+    "nct_id": "NCT06961214",
+    "title": "Depemokimab as an Extended Treatment Duration Biologic in Adults With Chronic Obstructive Pulmonary Disease (COPD) and Type 2 Inflammation (ENDURA-2)",
+    "sponsor": "GlaxoSmithKline",
+    "status": "RECRUITING",
+    "phases": [
+      "PHASE3"
+    ],
+    "enrollment": 961,
+    "start_date": "2025-06-23",
+    "completion_date": "2029-02-14",
+    "conditions": [
+      "Pulmonary Disease, Chronic Obstructive"
+    ],
+    "interventions": [
+      {
+        "name": "Depemokimab",
+        "type": "BIOLOGICAL"
+      },
+      {
+        "name": "Placebo",
+        "type": "DRUG"
+      }
+    ],
+    "sites": [
+      {
+        "site_key": "d73ac4c76813",
+        "facility": "GSK Investigational Site",
+        "city": "Berazategui",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0001"
+      },
+      {
+        "site_key": "0adebbf1a63c",
+        "facility": "GSK Investigational Site",
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0002"
+      },
+      {
+        "site_key": "1e2a51944db1",
+        "facility": "GSK Investigational Site",
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0004"
+      },
+      {
+        "site_key": "f872795e97f5",
+        "facility": "GSK Investigational Site",
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0026"
+      },
+      {
+        "site_key": "efd08e1d2b72",
+        "facility": "GSK Investigational Site",
+        "city": "Córdoba",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0041"
+      },
+      {
+        "site_key": "85b9df538cec",
+        "facility": "GSK Investigational Site",
+        "city": "Córdoba",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0040"
+      },
+      {
+        "site_key": "fa0917fdb2d3",
+        "facility": "GSK Investigational Site",
+        "city": "Lobos",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0051"
+      },
+      {
+        "site_key": "34cc6691b7ca",
+        "facility": "GSK Investigational Site",
+        "city": "Quilmes",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0072"
+      },
+      {
+        "site_key": "809fcf44986b",
+        "facility": "GSK Investigational Site",
+        "city": "Quilmes",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0074"
+      },
+      {
+        "site_key": "1c4c9342c05e",
+        "facility": "GSK Investigational Site",
+        "city": "Rosario",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0075"
+      },
+      {
+        "site_key": "e78382e10dc8",
+        "facility": "GSK Investigational Site",
+        "city": "Rosario Provincia de Santa FE",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0085"
+      },
+      {
+        "site_key": "9ce31e9e597d",
+        "facility": "GSK Investigational Site",
+        "city": "San Miguel de Tucumán",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0091"
+      },
+      {
+        "site_key": "e1be40fce875",
+        "facility": "GSK Investigational Site",
+        "city": "Santa Fe",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0101"
+      },
+      {
+        "site_key": "fb0898c2b05e",
+        "facility": "GSK Investigational Site",
+        "city": "Sante Fe",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0102"
+      }
+    ]
+  },
+  {
+    "nct_id": "NCT06979323",
+    "title": "Depemokimab Asthma Imaging and Bronchoscopy Sub-Study",
+    "sponsor": "GlaxoSmithKline",
+    "status": "RECRUITING",
+    "phases": [
+      "PHASE3"
+    ],
+    "enrollment": 113,
+    "start_date": "2025-06-03",
+    "completion_date": "2028-02-11",
+    "conditions": [
+      "Asthma"
+    ],
+    "interventions": [
+      {
+        "name": "Depemokimab",
+        "type": "BIOLOGICAL"
+      }
+    ],
+    "sites": [
+      {
+        "site_key": "d84b7651876b",
+        "facility": "GSK Investigational Site",
+        "city": "Barcelona",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0197"
+      },
+      {
+        "site_key": "4e038f7a0191",
+        "facility": "GSK Investigational Site",
+        "city": "Barcelona",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0178"
+      },
+      {
+        "site_key": "30b756429049",
+        "facility": "GSK Investigational Site",
+        "city": "Benalmádena",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0203"
+      },
+      {
+        "site_key": "8723d72095cb",
+        "facility": "GSK Investigational Site",
+        "city": "Madrid",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0243"
+      },
+      {
+        "site_key": "b9a8ef0a9717",
+        "facility": "GSK Investigational Site",
+        "city": "Palma de Mallorca",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0269"
+      },
+      {
+        "site_key": "7d2e8d56ed8a",
+        "facility": "GSK Investigational Site",
+        "city": "Santander",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0284"
+      },
+      {
+        "site_key": "e0b9257bb2a3",
+        "facility": "GSK Investigational Site",
+        "city": "Valencia",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0305"
+      }
+    ]
+  },
+  {
+    "nct_id": "NCT07177339",
+    "title": "eValuating the Efficacy and Safety of InitiatinG depemokImab earLy therApy iN Chronic Obstructive Pulmonary Disorder (COPD) With Type 2 Inflammation",
+    "sponsor": "GlaxoSmithKline",
+    "status": "RECRUITING",
+    "phases": [
+      "PHASE3"
+    ],
+    "enrollment": 1196,
+    "start_date": "2025-10-20",
+    "completion_date": "2029-06-04",
+    "conditions": [
+      "Pulmonary Disease, Chronic Obstructive"
+    ],
+    "interventions": [
+      {
+        "name": "Depemokimab",
+        "type": "DRUG"
+      },
+      {
+        "name": "Placebo",
+        "type": "DRUG"
+      }
+    ],
+    "sites": [
+      {
+        "site_key": "d4e75bc107d9",
+        "facility": "GSK Investigational Site",
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0022"
+      },
+      {
+        "site_key": "ed23657df63e",
+        "facility": "GSK Investigational Site",
+        "city": "Ciudad Autonoma de Bueno",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0031"
+      },
+      {
+        "site_key": "338f99ebe9d6",
+        "facility": "GSK Investigational Site",
+        "city": "Córdoba",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0037"
+      },
+      {
+        "site_key": "65e6117b01fd",
+        "facility": "GSK Investigational Site",
+        "city": "Córdoba",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0039"
+      },
+      {
+        "site_key": "04d5b5e09431",
+        "facility": "GSK Investigational Site",
+        "city": "La Plata",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0044"
+      },
+      {
+        "site_key": "1e8273f9e654",
+        "facility": "GSK Investigational Site",
+        "city": "Lobos",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0049"
+      },
+      {
+        "site_key": "dbcebb57b766",
+        "facility": "GSK Investigational Site",
+        "city": "Mar del Plata",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0058"
+      },
+      {
+        "site_key": "e9e103e4405a",
+        "facility": "GSK Investigational Site",
+        "city": "Paraná",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0071"
+      },
+      {
+        "site_key": "83e51ad5585e",
+        "facility": "GSK Investigational Site",
+        "city": "Rosario",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0078"
+      },
+      {
+        "site_key": "dad7876a4fea",
+        "facility": "GSK Investigational Site",
+        "city": "Rosario Provincia de Santa FE",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0084"
+      },
+      {
+        "site_key": "b97d8df4570b",
+        "facility": "GSK Investigational Site",
+        "city": "San Miguel de Tucumán",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0092"
+      },
+      {
+        "site_key": "cc3a76ca22d0",
+        "facility": "GSK Investigational Site",
+        "city": "San Miguel de Tucumán",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0093"
+      },
+      {
+        "site_key": "497bdf6dcce0",
+        "facility": "GSK Investigational Site",
+        "city": "Santa Fe",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0099"
+      },
+      {
+        "site_key": "cefc4922dab8",
+        "facility": "GSK Investigational Site",
+        "city": "Santa Fe",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0100"
+      },
+      {
+        "site_key": "a06e8594a2ec",
+        "facility": "GSK Investigational Site",
+        "city": "Bialystok",
+        "country": "Poland",
+        "status": "RECRUITING",
+        "site_code": "0109"
+      },
+      {
+        "site_key": "c9096c0cddd9",
+        "facility": "GSK Investigational Site",
+        "city": "Poznan",
+        "country": "Poland",
+        "status": "RECRUITING",
+        "site_code": "0145"
+      },
+      {
+        "site_key": "bd444db91652",
+        "facility": "GSK Investigational Site",
+        "city": "Poznan",
+        "country": "Poland",
+        "status": "RECRUITING",
+        "site_code": "0144"
+      },
+      {
+        "site_key": "c0922125aa8e",
+        "facility": "GSK Investigational Site",
+        "city": "Rzeszów",
+        "country": "Poland",
+        "status": "RECRUITING",
+        "site_code": "0153"
+      },
+      {
+        "site_key": "81c5fbeb7b59",
+        "facility": "GSK Investigational Site",
+        "city": "Skotniki",
+        "country": "Poland",
+        "status": "RECRUITING",
+        "site_code": "0154"
+      },
+      {
+        "site_key": "dfcbf6798757",
+        "facility": "GSK Investigational Site",
+        "city": "Sosnowiec",
+        "country": "Poland",
+        "status": "RECRUITING",
+        "site_code": "0155"
+      },
+      {
+        "site_key": "ac3d9c0548ac",
+        "facility": "GSK Investigational Site",
+        "city": "Alzira",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0170"
+      },
+      {
+        "site_key": "537e37e5f0bd",
+        "facility": "GSK Investigational Site",
+        "city": "Barcelona",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0179"
+      },
+      {
+        "site_key": "9a6b0edde4bb",
+        "facility": "GSK Investigational Site",
+        "city": "Benalmádena",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0204"
+      },
+      {
+        "site_key": "131a9178dbed",
+        "facility": "GSK Investigational Site",
+        "city": "Lleida",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0227"
+      },
+      {
+        "site_key": "0e24512fc287",
+        "facility": "GSK Investigational Site",
+        "city": "Madrid",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0229"
+      },
+      {
+        "site_key": "462fce373c72",
+        "facility": "GSK Investigational Site",
+        "city": "Madrid",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0237"
+      },
+      {
+        "site_key": "1955ea8217c7",
+        "facility": "GSK Investigational Site",
+        "city": "Málaga",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0260"
+      },
+      {
+        "site_key": "35467fe966b6",
+        "facility": "GSK Investigational Site",
+        "city": "Málaga",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0261"
+      },
+      {
+        "site_key": "95187074dcf1",
+        "facility": "GSK Investigational Site",
+        "city": "Palma de Mallorca",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0268"
+      },
+      {
+        "site_key": "2dbb16bb58a6",
+        "facility": "GSK Investigational Site",
+        "city": "Pontevedra",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0275"
+      },
+      {
+        "site_key": "3e309c657909",
+        "facility": "GSK Investigational Site",
+        "city": "Valladolid",
+        "country": "Spain",
+        "status": "RECRUITING",
+        "site_code": "0307"
+      }
+    ]
+  },
+  {
+    "nct_id": "NCT07645248",
+    "title": "A Study to Compare Safety of 4 Weeks Exposure to Propellants Hydrofluoroalkane 1,1-difluoroethane (HFA-152a) and HFA-1,1,1,2-tetrafluoroethane (134a)",
+    "sponsor": "GlaxoSmithKline",
+    "status": "RECRUITING",
+    "phases": [
+      "PHASE3"
+    ],
+    "enrollment": 110,
+    "start_date": "2026-09-01",
+    "completion_date": "2026-12-30",
+    "conditions": [
+      "Asthma"
+    ],
+    "interventions": [
+      {
+        "name": "HFA-152a",
+        "type": "DRUG"
+      },
+      {
+        "name": "HFA-134a",
+        "type": "DRUG"
+      }
+    ],
+    "sites": [
+      {
+        "site_key": "433eeaa2b078",
+        "facility": "GSK Investigational Site",
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0008"
+      },
+      {
+        "site_key": "5d85ff056a58",
+        "facility": "GSK Investigational Site",
+        "city": "Ciudad Autonoma de Buenos Aire",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0032"
+      },
+      {
+        "site_key": "a16b4e832d36",
+        "facility": "GSK Investigational Site",
+        "city": "Lujan de Cuyo",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0054"
+      }
+    ]
+  },
+  {
+    "nct_id": "NCT07780656",
+    "title": "A Study to Investigate the Efficacy and Safety of GSK5784283 (Felcorekibart) Compared With Placebo in Participants With Moderate to Very Severe COPD (PERSIST COPD-2)",
+    "sponsor": "GlaxoSmithKline",
+    "status": "RECRUITING",
+    "phases": [
+      "PHASE3"
+    ],
+    "enrollment": 624,
+    "start_date": "2026-09-11",
+    "completion_date": "2030-03-15",
+    "conditions": [
+      "Pulmonary Disease, Chronic Obstructive"
+    ],
+    "interventions": [
+      {
+        "name": "GSK5784283",
+        "type": "DRUG"
+      },
+      {
+        "name": "Placebo",
+        "type": "DRUG"
+      },
+      {
+        "name": "Standard of care",
+        "type": "DRUG"
+      }
+    ],
+    "sites": [
+      {
+        "site_key": "1afe0affa9e8",
+        "facility": "GSK Investigational Site",
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0003"
+      },
+      {
+        "site_key": "1fed791aa8a9",
+        "facility": "GSK Investigational Site",
+        "city": "Mendoza",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0061"
+      }
+    ]
+  },
+  {
+    "nct_id": "NCT07780669",
+    "title": "A Study to Investigate the Efficacy and Safety of GSK5784283 (Felcorekibart) Compared With Placebo in Participants With Moderate to Very Severe COPD (PERSIST COPD-1)",
+    "sponsor": "GlaxoSmithKline",
+    "status": "RECRUITING",
+    "phases": [
+      "PHASE3"
+    ],
+    "enrollment": 624,
+    "start_date": "2026-08-27",
+    "completion_date": "2030-03-15",
+    "conditions": [
+      "Pulmonary Disease, Chronic Obstructive"
+    ],
+    "interventions": [
+      {
+        "name": "GSK5784283",
+        "type": "DRUG"
+      },
+      {
+        "name": "Placebo",
+        "type": "DRUG"
+      },
+      {
+        "name": "Standard of care",
+        "type": "DRUG"
+      }
+    ],
+    "sites": [
+      {
+        "site_key": "6cd37f91b9b8",
+        "facility": "GSK Investigational Site",
+        "city": "Buenos Aires",
+        "country": "Argentina",
+        "status": "RECRUITING",
+        "site_code": "0009"
+      }
+    ]
+  }
+]
