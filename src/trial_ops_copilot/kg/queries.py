@@ -152,8 +152,9 @@ QUERIES: dict[str, KGQuery] = {
         ),
         KGQuery(
             name="backup_cras_for_site",
-            description="CRAs who could cover a site: same country as the site, with their "
-            "current number of primary sites (workload).",
+            description="CRAs who could cover a site: every CRA in the site's country, with "
+            "their role at this site (primary, backup or 'not assigned') and their current "
+            "number of primary sites (workload).",
             params=SiteCodeParams,
             cypher="""
             MATCH (s:Site {site_code: $site_code})-[:LOCATED_IN]->(co:Country)
@@ -161,7 +162,8 @@ QUERIES: dict[str, KGQuery] = {
             OPTIONAL MATCH (c)-[m:MONITORS]->(s)
             OPTIONAL MATCH (c)-[:MONITORS {role: 'primary'}]->(other:Site)
             RETURN c.cra_id AS cra_id, c.name AS name, co.name AS country,
-                   m.role AS role_at_site, count(DISTINCT other) AS primary_sites
+                   coalesce(m.role, 'not assigned') AS role_at_site,
+                   count(DISTINCT other) AS primary_sites
             ORDER BY primary_sites ASC, name
             """,
         ),
