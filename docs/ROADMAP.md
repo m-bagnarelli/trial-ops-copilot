@@ -33,11 +33,11 @@ Status: `[ ]` todo · `[~]` in progress · `[x]` done
 
 **Done when:** `make setup && make test` passes on a clean clone.
 
-### Stage 1 — Data  `[~]`
+### Stage 1 — Data  `[x]`
 - [x] `trial_ops_copilot.data.ctgov`: ClinicalTrials.gov API v2, GSK-sponsored respiratory studies (asthma, COPD) in Argentina, Spain, Mexico, Poland. Keeps only study, phase, status, condition, intervention, site, city, country. **No person names or contacts** (requested fields exclude them and the normalizer drops them; tested).
-- [ ] Run it and commit the normalized snapshot `data/trials/studies.json` (the demo never depends on the live API)
+- [x] Run it and commit the normalized snapshot `data/trials/studies.json`: 18 studies, 317 sites (lead sponsor GSK; active, or completed since 2020). The demo never depends on the live API.
 - [x] CTMS schema in SQLite (`ctms/schema.sql`): `studies`, `sites`, `cras`, `site_assignments`, `monitoring_visits`, `protocol_deviations`
-- [x] `trial_ops_copilot.ctms.seed`: fictional CRAs (primary + backup per site, same country), visit history, ~15% overdue sites, site 0042 always overdue, a few open deviations. Deterministic.
+- [x] `trial_ops_copilot.ctms.seed`: fictional CRAs (primary + backup per site, same country), visit history, ~15% overdue sites, a demo site always overdue (first Argentine site of an active phase 3 asthma study: `0006` with the current snapshot), a few open deviations. Deterministic.
 - [x] 4 synthetic SOPs in `data/docs/sops/` (monitoring visits, deviations, site activation + CRA assignment, escalation)
 - [x] `trial_ops_copilot.data.ich`: download the public ICH E6(R3) guideline (not committed)
 
@@ -45,11 +45,12 @@ Commands: `make data` (everything) · `make seed` (CTMS only, from the committed
 
 **Done when:** `make data` builds everything from scratch and a test checks counts and that no personal fields exist.
 
-### Stage 2 — Knowledge Graph
-- [ ] Neo4j loader: Sponsor, Study, Condition, Intervention, Site, Country, CRA nodes and their relationships
-- [ ] Dynamic edges (MONITORS, LAST_VISITED) refreshed from the CTMS
-- [ ] Parametrized query library (no free-form Cypher from the LLM): studies by filter, sites of a study, CRA of a site, backup CRAs in a country, overdue sites
-- [ ] Tests against a Neo4j test container (or a small fixture graph)
+### Stage 2 — Knowledge Graph  `[x]`
+- [x] Graph model (`kg/model.py`): Sponsor -SPONSORS-> Study -STUDIES-> Condition, Study -TESTS-> Intervention, Study -CONDUCTED_AT-> Site -LOCATED_IN-> Country, CRA -BASED_IN-> Country
+- [x] Dynamic part from the CTMS: CRA -MONITORS {role}-> Site, and site properties `last_visit_date`, `next_visit_date`, `open_deviations`; `make kg-refresh` reloads only this part
+- [x] Loader (`kg/loader.py`, `make kg`): constraints + UNWIND/MERGE, idempotent
+- [x] Parametrized query library (`kg/queries.py`), Pydantic-validated, no free-form Cypher: `find_studies`, `study_sites`, `site_details`, `overdue_sites`, `backup_cras_for_site`, `cras`. `catalog()` exposes names + JSON schemas for Stage 4
+- [x] Tests: pure model tests always; Neo4j integration tests opt-in via `NEO4J_TEST_URI` (`make test-kg`), and in CI with a Neo4j service
 
 **Done when:** demo questions 1 and 3 (KG part) return correct rows from the query library; graph visible in Neo4j Browser.
 
@@ -111,7 +112,7 @@ Commands: `make data` (everything) · `make seed` (CTMS only, from the committed
 
 1. "Which phase 3 asthma studies are running in Argentina, and who monitors each site?" → KG
 2. "How often should those sites be visited according to our SOP and ICH E6?" → RAG
-3. "Site 0042 had no visit in 10 weeks. Is that a problem, and who is the backup CRA in that country?" → KG + RAG
-4. "Schedule a monitoring visit at site 0042 for Nov 20 with Ana Ruiz" → MCP `schedule_monitoring_visit`
-5. "Log a protocol deviation: patient visit out of window at site 0042" → MCP `log_protocol_deviation`
+3. "Site 0006 had no visit in 10 weeks. Is that a problem, and who is the backup CRA in that country?" → KG + RAG
+4. "Schedule a monitoring visit at site 0006 next Tuesday with Ana Ruiz" → MCP `schedule_monitoring_visit`
+5. "Log a protocol deviation: patient visit out of window at site 0006" → MCP `log_protocol_deviation`
 6. Add `reassign_cra` to the MCP Server and use it without touching the agent

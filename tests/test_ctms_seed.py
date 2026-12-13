@@ -26,7 +26,14 @@ def fake_studies(n_sites=60):
                 }
             )
         studies.append(
-            {"nct_id": f"NCT9{i:07d}", "title": f"S{i}", "phases": ["PHASE3"], "sites": sites}
+            {
+                "nct_id": f"NCT9{i:07d}",
+                "title": f"S{i}",
+                "status": "RECRUITING",
+                "phases": ["PHASE3"],
+                "conditions": ["Asthma"],
+                "sites": sites,
+            }
         )
     return studies
 
@@ -56,7 +63,7 @@ def test_every_site_has_primary_and_backup_in_same_country(conn):
 def test_demo_site_is_overdue_and_ana_ruiz_exists(conn):
     last = conn.execute(
         "SELECT MAX(visit_date) FROM monitoring_visits WHERE site_code = ? AND status='completed'",
-        (seed_mod.DEMO_SITE_CODE,),
+        (seed_mod.demo_site_code(fake_studies()),),
     ).fetchone()[0]
     weeks = (TODAY - date.fromisoformat(last)).days / 7
     assert weeks >= seed_mod.OVERDUE_AFTER_WEEKS
@@ -94,3 +101,14 @@ def test_schema_rejects_bad_rows(conn):
             "INSERT INTO monitoring_visits (site_code, cra_id, visit_date, visit_type, status) "
             "VALUES ('9999', 'CRA-01', '2026-12-01', 'IMV', 'scheduled')"
         )
+
+
+def test_emails_strip_accents():
+    assert seed_mod._email("Lucía Ferreyra") == "lucia.ferreyra@example.com"
+    assert seed_mod._email("Piotr Zieliński") == "piotr.zielinski@example.com"
+
+
+def test_demo_site_prefers_active_phase3_asthma_in_argentina():
+    from kg_fixtures import STUDIES
+
+    assert seed_mod.demo_site_code(STUDIES) == "0041"

@@ -12,6 +12,7 @@ import argparse
 import json
 import random
 import sqlite3
+import unicodedata
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
@@ -21,8 +22,10 @@ from trial_ops_copilot.ctms.db import connect, init_schema
 DEFAULT_SNAPSHOT = Path("data/trials/studies.json")
 DEFAULT_DB = Path("data/ctms/ctms.db")
 
-# Site the demo script talks about; it is always made overdue (10 weeks without a visit).
-DEMO_SITE_CODE = "0042"
+# The demo script talks about one site, always made overdue (10 weeks without a visit):
+# the first Argentine site of an active phase 3 asthma study (see `demo_site_code`).
+DEMO_COUNTRY = "Argentina"
+DEMO_CONDITION = "asthma"
 DEMO_OVERDUE_WEEKS = 10
 # Routine visits are due every 8 weeks (see data/docs/sops/SOP-MON-001).
 OVERDUE_AFTER_WEEKS = 8
@@ -38,8 +41,25 @@ FALLBACK_NAMES = ["Alex Morgan", "Sam Taylor", "Jordan Lee"]
 
 
 def _email(name: str) -> str:
-    ascii_name = name.lower().encode("ascii", "ignore").decode()
+    ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
     return ascii_name.replace(" ", ".") + "@example.com"
+
+
+def demo_site_code(studies: list[dict[str, Any]]) -> str:
+    """Site used by the demo script: the lowest-coded site in DEMO_COUNTRY of an active
+    phase 3 study about DEMO_CONDITION. Falls back to the lowest site code overall."""
+    candidates = [
+        site["site_code"]
+        for s in studies
+        if s["status"] != "COMPLETED"
+        and "PHASE3" in (s.get("phases") or [])
+        and any(DEMO_CONDITION in c.lower() for c in s.get("conditions", []))
+        for site in s["sites"]
+        if site["country"] == DEMO_COUNTRY
+    ]
+    if candidates:
+        return min(candidates)
+    return min(site["site_code"] for s in studies for site in s["sites"])
 
 
 def seed(
@@ -51,6 +71,7 @@ def seed(
     """Fill an empty CTMS. Returns row counts per table."""
     rng = random.Random(rng_seed)
     init_schema(conn)
+    demo_code = demo_site_code(studies)
 
     # Studies and sites from the public snapshot
     for s in studies:
@@ -112,7 +133,7 @@ def seed(
     # Visit history: SIV long ago, then routine IMVs. ~15% of sites end up overdue.
     for row in sites:
         code, cra = row["site_code"], primary_of[row["site_code"]]
-        if code == DEMO_SITE_CODE:
+        if code == demo_code:
             weeks_since_last = DEMO_OVERDUE_WEEKS
         elif rng.random() < 0.15:
             weeks_since_last = rng.randint(OVERDUE_AFTER_WEEKS + 1, 14)
@@ -177,6 +198,7 @@ def main(argv: list[str] | None = None) -> None:
     with connect(args.db) as conn:
         counts = seed(conn, studies, today=args.today)
     print(f"Seeded {args.db}: " + ", ".join(f"{k}={v}" for k, v in counts.items()))
+    print(f"Demo site (overdue on purpose): {demo_site_code(studies)}")
 
 
 if __name__ == "__main__":

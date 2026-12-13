@@ -11,7 +11,7 @@ The agent decides on its own which route to take: there is no keyword or if/else
 > the public [ClinicalTrials.gov](https://clinicaltrials.gov) registry; every person in the data
 > (CRAs, investigators) is fictional.
 
-**Status:** Stage 1 (data). See [docs/ROADMAP.md](docs/ROADMAP.md).
+**Status:** Stage 2 (Knowledge Graph) done. See [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Quick start
 
@@ -21,6 +21,8 @@ make setup                # uv sync
 make test
 make data                 # fetch public study data, seed the CTMS, download ICH E6
 make up                   # Neo4j at http://localhost:7474
+make kg                   # load the Knowledge Graph
+make test-kg              # tests incl. Neo4j integration (wipes the graph)
 ```
 
 Requirements: Python 3.12+, [uv](https://docs.astral.sh/uv/), Docker.
@@ -31,7 +33,7 @@ Requirements: Python 3.12+, [uv](https://docs.astral.sh/uv/), Docker.
 src/trial_ops_copilot/
   agent/        main agent: tool-calling loop (Stage 6)
   knowledge/    query_knowledge subgraph: RAG + KG (Stage 4)
-  kg/           Neo4j loader + query library (Stage 2)
+  kg/           graph model, Neo4j loader, parametrized query library (Stage 2)
   rag/          loaders, chunking, retrieval (Stage 3)
   mcp_actions/  MCP Server: the only writer (Stage 5)
   ctms/         simulated CTMS on SQLite (Stage 1)

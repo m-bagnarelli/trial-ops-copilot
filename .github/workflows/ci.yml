@@ -7,6 +7,18 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      neo4j:
+        image: neo4j:5
+        env:
+          NEO4J_AUTH: neo4j/change-me-locally
+        ports:
+          - 7687:7687
+        options: >-
+          --health-cmd "wget -q --spider http://localhost:7474 || exit 1"
+          --health-interval 5s --health-timeout 5s --health-retries 24
+    env:
+      NEO4J_TEST_URI: bolt://localhost:7687
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v3

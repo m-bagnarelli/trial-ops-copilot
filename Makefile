@@ -1,10 +1,13 @@
-.PHONY: setup test lint fmt up down data seed
+.PHONY: setup test test-kg lint fmt up down data seed kg kg-refresh
 
 setup:            ## install dependencies into .venv
 	uv sync
 
 test:             ## run the test suite
 	uv run pytest
+
+test-kg:          ## also run Neo4j integration tests (WIPES the graph at NEO4J_TEST_URI)
+	NEO4J_TEST_URI=bolt://localhost:7687 uv run pytest
 
 lint:             ## static checks
 	uv run ruff check .
@@ -27,3 +30,9 @@ data:             ## build all demo data from scratch (Stage 1)
 
 seed:             ## rebuild only the CTMS from the committed snapshot
 	uv run python -m trial_ops_copilot.ctms.seed
+
+kg:               ## (re)load the Knowledge Graph into Neo4j from the snapshot + CTMS
+	uv run python -m trial_ops_copilot.kg.loader
+
+kg-refresh:       ## refresh only CRA assignments and site status from the CTMS
+	uv run python -m trial_ops_copilot.kg.loader --dynamic-only

@@ -15,7 +15,8 @@ Define the steps to activate a site and assign monitoring responsibility.
 2.2. Both CRAs must be based in the **same country** as the site, so that visits can be done
 on site and in the local language.
 
-2.3. A CRA should not be primary for more than **8 active sites** at the same time.
+2.3. Workload must be balanced: before assigning or reassigning a site, the CTM compares how
+many sites each eligible CRA already monitors as primary and prefers the CRA with the fewest.
 
 2.4. Assignments and reassignments are recorded in the CTMS by the CTM. The previous CRA hands
 over open action items and deviations within 10 business days.
