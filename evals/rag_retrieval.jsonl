@@ -1,0 +1,15 @@
+{"id": "demo-2", "question": "How often should those sites be visited according to our SOP and ICH E6?", "expected": ["SOP-MON-001 §3", "ICH E6(R3) §3.11.4"]}
+{"id": "imv-frequency", "question": "How often are interim monitoring visits done while a site is enrolling?", "expected": ["SOP-MON-001 §3"]}
+{"id": "overdue-definition", "question": "When is a site considered overdue for a monitoring visit?", "expected": ["SOP-MON-001 §3", "SOP-MON-001 §4"]}
+{"id": "backup-cra", "question": "Who visits the site if the primary CRA is not available?", "expected": ["SOP-MON-001 §4", "SOP-ACT-003 §2"]}
+{"id": "cra-same-country", "question": "Can a CRA from another country be assigned to monitor a site?", "expected": ["SOP-ACT-003 §2", "SOP-MON-001 §5"]}
+{"id": "deviation-severity", "question": "How are protocol deviations classified by severity?", "expected": ["SOP-DEV-002 §3"]}
+{"id": "deviation-deadline", "question": "How quickly must a critical deviation be recorded and reported to the CTM?", "expected": ["SOP-DEV-002 §4"]}
+{"id": "escalation-director", "question": "When does an issue go to the Project Director?", "expected": ["SOP-ESC-004 §2"]}
+{"id": "visit-report", "question": "When is the monitoring visit report due and who approves it?", "expected": ["SOP-MON-001 §7", "ICH E6(R3) §3.11.4"]}
+{"id": "monitoring-purpose", "question": "What is the aim of trial monitoring and can it be done remotely or centrally?", "expected": ["ICH E6(R3) §3.11.4"]}
+{"id": "noncompliance", "question": "What should the sponsor do when an investigator does not comply with the protocol?", "expected": ["ICH E6(R3) §3.12"]}
+{"id": "informed-consent", "question": "What must happen before a participant takes part in the trial regarding informed consent?", "expected": ["ICH E6(R3) §2.8"]}
+{"id": "adverse-event", "question": "What is the definition of an adverse event?", "expected": ["ICH E6(R3) Glossary"]}
+{"id": "record-retention", "question": "How long should the sponsor keep the essential records of a trial?", "expected": ["ICH E6(R3) §3.16.3", "ICH E6(R3) §C.2"]}
+{"id": "risk-management", "question": "How should the sponsor identify and control risks to critical-to-quality factors?", "expected": ["ICH E6(R3) §3.10.1", "ICH E6(R3) §3.10"]}

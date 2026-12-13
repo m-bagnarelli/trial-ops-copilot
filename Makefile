@@ -1,4 +1,4 @@
-.PHONY: setup test test-kg lint fmt up down data seed kg kg-refresh
+.PHONY: setup test test-kg lint fmt up down data seed kg kg-refresh rag rag-search eval-rag
 
 setup:            ## install dependencies into .venv
 	uv sync
@@ -36,3 +36,12 @@ kg:               ## (re)load the Knowledge Graph into Neo4j from the snapshot +
 
 kg-refresh:       ## refresh only CRA assignments and site status from the CTMS
 	uv run python -m trial_ops_copilot.kg.loader --dynamic-only
+
+rag:              ## (re)build the RAG index (SOPs + ICH E6) into data/index
+	uv run python -m trial_ops_copilot.rag build
+
+rag-search:       ## try the retriever: make rag-search Q="How often should sites be visited?"
+	uv run python -m trial_ops_copilot.rag search "$(Q)"
+
+eval-rag:         ## retrieval eval (hit@k, recall, MRR per mode) -> evals/reports/
+	uv run python -m trial_ops_copilot.rag.evaluate

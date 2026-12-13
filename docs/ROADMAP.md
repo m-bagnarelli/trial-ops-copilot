@@ -55,12 +55,13 @@ Commands: `make data` (everything) · `make seed` (CTMS only, from the committed
 **Done when:** demo questions 1 and 3 (KG part) return correct rows from the query library; graph visible in Neo4j Browser.
 
 ### Stage 3 — RAG
-- [ ] Loaders for ICH E6 (PDF) and SOPs (Markdown), chunking with section metadata
-- [ ] Embeddings + Chroma index, hybrid retrieval (BM25 + vectors)
-- [ ] Answers carry citations (document + section)
-- [ ] Small retrieval eval: 10 questions with the expected section
+- [x] Loaders (`rag/documents.py`): SOPs split by `## N.` sections; ICH E6(R3) PDF split with its own table of contents (110 sections, incl. appendices and glossary)
+- [x] Chunking (`rag/chunking.py`): never across sections, paragraph packing up to 1200 chars with one-paragraph overlap, contextual header embedded with each chunk
+- [x] Local embeddings (FastEmbed, `BAAI/bge-small-en-v1.5`, CPU, no API key) + Qdrant in embedded mode (`data/index/`, no server) + BM25, fused with Reciprocal Rank Fusion (`rag/retriever.py`, `make rag`, `make rag-search Q=...`)
+- [x] Every hit carries its citation (document + section); `format_context()` numbers the evidence for the Stage 4 synthesizer
+- [x] Retrieval eval (`evals/rag_retrieval.jsonl`, 15 questions; `make eval-rag`): hit@1, hit@5, recall@5 and MRR for dense, BM25 and hybrid
 
-**Done when:** demo question 2 retrieves the right SOP and ICH E6 sections (hit@5 reported).
+**Done when:** demo question 2 retrieves the right SOP and ICH E6 sections (hit@5 reported in `evals/reports/rag_retrieval.md`).
 
 ### Stage 4 — Informational graph (`query_knowledge`)
 - [ ] LangGraph subgraph: plan (LLM structured output picks KG queries and/or RAG), run retrievers in parallel, synthesize with citations

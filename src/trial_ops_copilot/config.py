@@ -20,6 +20,11 @@ class Settings(BaseSettings):
     neo4j_user: str = "neo4j"
     neo4j_password: SecretStr = SecretStr("change-me-locally")
 
+    # RAG: "local" runs BAAI/bge-small-en-v1.5 on the CPU; "hashing" is an offline smoke mode
+    embeddings_provider: Literal["local", "hashing"] = "local"
+    embeddings_model: str = "BAAI/bge-small-en-v1.5"
+    rag_index_dir: Path = Path("data/index")
+
     ctms_db_path: Path = Path("data/ctms/ctms.db")
     mcp_actions_url: str = "http://localhost:8001/mcp"
 
