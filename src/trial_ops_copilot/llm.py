@@ -14,10 +14,10 @@ def get_chat_model(settings: Settings | None = None, **kwargs: Any):
 
         if s.anthropic_api_key is None:
             raise RuntimeError("ANTHROPIC_API_KEY is not set: add it to .env")
+        # No temperature: recent Claude models (e.g. Sonnet 5.5) only accept the default.
         return ChatAnthropic(
             model=s.llm_model,
             api_key=s.anthropic_api_key,
-            temperature=0,
             max_tokens=kwargs.pop("max_tokens", 2048),
             **kwargs,
         )

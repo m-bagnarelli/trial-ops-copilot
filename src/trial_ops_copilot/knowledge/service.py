@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import atexit
 from datetime import date
 from functools import lru_cache
 from typing import Any
@@ -30,6 +31,8 @@ def default_knowledge_graph():
         s.embeddings_provider, s.embeddings_model, str(s.embeddings_cache_dir)
     )
     retriever = Retriever.load(embedder, s.rag_index_dir)
+    atexit.register(retriever.client.close)  # close the embedded Qdrant before interpreter exit
+    atexit.register(driver.close)
 
     def kg_runner(name: str, params: dict[str, Any]) -> list[dict[str, Any]]:
         return run_query(driver, name, params)

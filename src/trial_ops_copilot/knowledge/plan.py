@@ -95,10 +95,14 @@ class Planner(Protocol):
 
 
 class LLMPlanner:
-    """Planner backed by a LangChain chat model with structured output (tool calling)."""
+    """Planner backed by a LangChain chat model with structured output.
+
+    `json_schema` uses Claude's native structured outputs: the response is constrained to the
+    Plan schema (forced tool calling, the older method, is not available on Sonnet 5.5).
+    """
 
     def __init__(self, llm: Any):
-        self._llm = llm.with_structured_output(Plan)
+        self._llm = llm.with_structured_output(Plan, method="json_schema")
 
     def __call__(self, question: str, evidence_summary: str, today: date) -> Plan:
         user = f"Question: {question}"
