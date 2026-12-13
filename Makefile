@@ -1,4 +1,4 @@
-.PHONY: setup test test-kg lint fmt up down data seed kg kg-refresh rag rag-search eval-rag
+.PHONY: setup test test-kg lint fmt up down data seed kg kg-refresh rag rag-search eval-rag ask smoke
 
 setup:            ## install dependencies into .venv
 	uv sync
@@ -45,3 +45,9 @@ rag-search:       ## try the retriever: make rag-search Q="How often should site
 
 eval-rag:         ## retrieval eval (hit@k, recall, MRR per mode) -> evals/reports/
 	uv run python -m trial_ops_copilot.rag.evaluate
+
+ask:              ## ask the knowledge subgraph: make ask Q="Who is the backup CRA of site 0006?"
+	uv run python -m trial_ops_copilot.knowledge "$(Q)"
+
+smoke:            ## live end-to-end test (Claude + Neo4j + RAG); costs a few API calls
+	LIVE_SMOKE=1 uv run pytest tests/test_knowledge_live.py -v

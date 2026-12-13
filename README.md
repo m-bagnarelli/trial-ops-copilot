@@ -11,7 +11,7 @@ The agent decides on its own which route to take: there is no keyword or if/else
 > the public [ClinicalTrials.gov](https://clinicaltrials.gov) registry; every person in the data
 > (CRAs, investigators) is fictional.
 
-**Status:** Stage 3 (RAG) done. See [docs/ROADMAP.md](docs/ROADMAP.md) and [evals/reports/](evals/reports/rag_retrieval.md).
+**Status:** Stage 4 (knowledge subgraph) built; live check pending. See [docs/ROADMAP.md](docs/ROADMAP.md) and [evals/reports/](evals/reports/rag_retrieval.md).
 
 ## Quick start
 
@@ -26,6 +26,8 @@ make test-kg              # tests incl. Neo4j integration (wipes the graph)
 make rag                  # build the RAG index (downloads the embedding model once, ~70 MB)
 make rag-search Q="How often should sites be visited?"
 make eval-rag             # retrieval metrics -> evals/reports/rag_retrieval.md
+make ask Q="Site 0006 had no visit in 10 weeks. Is that a problem?"   # needs ANTHROPIC_API_KEY
+make smoke                # live end-to-end test (a few API calls)
 ```
 
 Requirements: Python 3.12+, [uv](https://docs.astral.sh/uv/), Docker.
@@ -35,7 +37,7 @@ Requirements: Python 3.12+, [uv](https://docs.astral.sh/uv/), Docker.
 ```
 src/trial_ops_copilot/
   agent/        main agent: tool-calling loop (Stage 6)
-  knowledge/    query_knowledge subgraph: RAG + KG (Stage 4)
+  knowledge/    query_knowledge subgraph: plan -> KG + RAG in parallel -> cited answer (Stage 4)
   kg/           graph model, Neo4j loader, parametrized query library (Stage 2)
   rag/          loaders, chunking, embeddings, hybrid retrieval, eval (Stage 3)
   mcp_actions/  MCP Server: the only writer (Stage 5)

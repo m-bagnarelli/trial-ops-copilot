@@ -148,7 +148,10 @@ def counts(driver: Driver, database: str = "neo4j") -> dict[str, int]:
 def get_driver() -> Driver:
     s = get_settings()
     return GraphDatabase.driver(
-        s.neo4j_uri, auth=(s.neo4j_user, s.neo4j_password.get_secret_value())
+        s.neo4j_uri,
+        auth=(s.neo4j_user, s.neo4j_password.get_secret_value()),
+        # e.g. "property next_visit_date not in the database" when no visit is scheduled yet
+        notifications_min_severity="OFF",
     )
 
 
