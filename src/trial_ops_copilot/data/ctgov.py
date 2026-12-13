@@ -29,6 +29,8 @@ DEFAULT_STATUSES = (
     "ENROLLING_BY_INVITATION",
     "COMPLETED",
 )
+# Completed studies older than this are dropped to keep the demo graph small and recent.
+DEFAULT_MIN_START_YEAR = 2020
 DEFAULT_OUTPUT = Path("data/trials/studies.json")
 
 # The only fields requested from the API. No contacts, officials or other personal data.
@@ -66,9 +68,13 @@ def fetch_raw_studies(
         params["pageToken"] = token
 
 
-def site_key(nct_id: str, facility: str, city: str, country: str) -> str:
-    """Stable identifier for a site within a study (independent of API ordering)."""
-    raw = f"{nct_id}|{facility}|{city}|{country}".lower()
+def site_key(nct_id: str, facility: str, city: str, country: str, ordinal: int = 1) -> str:
+    """Stable identifier for a site within a study.
+
+    Sponsors often list several sites with the same generic name in the same city
+    (e.g. "GSK Investigational Site", Madrid), so `ordinal` tells them apart.
+    """
+    raw = f"{nct_id}|{facility}|{city}|{country}|{ordinal}".lower()
     return hashlib.sha1(raw.encode()).hexdigest()[:12]
 
 
@@ -92,15 +98,18 @@ def normalize_study(raw: dict[str, Any], countries: Iterable[str]) -> dict[str, 
         return None
 
     sites = []
+    seen: dict[tuple[str, str, str], int] = {}
     for loc in locations:
         country = loc.get("country", "")
         if country.lower() not in wanted:
             continue
         facility = loc.get("facility") or "Unnamed site"
         city = loc.get("city", "")
+        ordinal = seen.get((facility, city, country), 0) + 1
+        seen[(facility, city, country)] = ordinal
         sites.append(
             {
-                "site_key": site_key(nct_id, facility, city, country),
+                "site_key": site_key(nct_id, facility, city, country, ordinal),
                 "facility": facility,
                 "city": city,
                 "country": country,
@@ -137,14 +146,28 @@ def assign_site_codes(studies: list[dict[str, Any]]) -> None:
         site["site_code"] = f"{n:04d}"
 
 
+def keep_study(study: dict[str, Any], sponsor: str | None, min_start_year: int | None) -> bool:
+    """Lead sponsor must match exactly (the API search also matches collaborators), and
+    completed studies must have started in or after `min_start_year`."""
+    if sponsor and study["sponsor"].lower() != sponsor.lower():
+        return False
+    if min_start_year and study["status"] == "COMPLETED":
+        start = study.get("start_date") or ""
+        return start[:4].isdigit() and int(start[:4]) >= min_start_year
+    return True
+
+
 def build_snapshot(
-    raw_studies: Iterable[dict[str, Any]], countries: Iterable[str]
+    raw_studies: Iterable[dict[str, Any]],
+    countries: Iterable[str],
+    sponsor: str | None = None,
+    min_start_year: int | None = None,
 ) -> list[dict[str, Any]]:
     countries = list(countries)
     by_id: dict[str, dict[str, Any]] = {}
     for raw in raw_studies:
         study = normalize_study(raw, countries)
-        if study:
+        if study and keep_study(study, sponsor, min_start_year):
             by_id[study["nct_id"]] = study  # the same study can match several conditions
     studies = sorted(by_id.values(), key=lambda s: s["nct_id"])
     assign_site_codes(studies)
@@ -157,6 +180,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--conditions", nargs="+", default=list(DEFAULT_CONDITIONS))
     ap.add_argument("--countries", nargs="+", default=list(DEFAULT_COUNTRIES))
     ap.add_argument("--statuses", nargs="+", default=list(DEFAULT_STATUSES))
+    ap.add_argument("--min-start-year", type=int, default=DEFAULT_MIN_START_YEAR)
     ap.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     args = ap.parse_args(argv)
 
@@ -165,7 +189,7 @@ def main(argv: list[str] | None = None) -> None:
         for cond in args.conditions:
             raw.extend(fetch_raw_studies(args.sponsor, cond, args.statuses, client))
 
-    studies = build_snapshot(raw, args.countries)
+    studies = build_snapshot(raw, args.countries, args.sponsor, args.min_start_year)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(studies, indent=2, ensure_ascii=False) + "\n")
     n_sites = sum(len(s["sites"]) for s in studies)

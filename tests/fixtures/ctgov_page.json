@@ -30,12 +30,15 @@
     {
       "protocolSection": {
         "identificationModule": {"nctId": "NCT90000002", "briefTitle": "Fictional COPD Study B"},
-        "statusModule": {"overallStatus": "COMPLETED"},
+        "statusModule": {"overallStatus": "COMPLETED", "startDateStruct": {"date": "2021-02"}},
         "sponsorCollaboratorsModule": {"leadSponsor": {"name": "GlaxoSmithKline"}},
         "conditionsModule": {"conditions": ["COPD"]},
         "designModule": {"phases": ["PHASE2", "PHASE3"]},
         "contactsLocationsModule": {
-          "locations": [{"facility": "Hospital Tres", "city": "Madrid", "country": "Spain"}]
+          "locations": [
+            {"facility": "GSK Investigational Site", "city": "Madrid", "country": "Spain"},
+            {"facility": "GSK Investigational Site", "city": "Madrid", "country": "Spain"}
+          ]
         }
       }
     },

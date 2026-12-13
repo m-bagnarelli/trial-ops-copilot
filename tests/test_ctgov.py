@@ -51,7 +51,7 @@ def test_site_codes_are_sequential_and_stable():
     first = ctgov.build_snapshot(raw_studies(), COUNTRIES)
     second = ctgov.build_snapshot(list(reversed(raw_studies())), COUNTRIES)
     codes = [s["site_code"] for st in first for s in st["sites"]]
-    assert sorted(codes) == ["0001", "0002", "0003"]
+    assert sorted(codes) == ["0001", "0002", "0003", "0004"]
     by_key = lambda snap: {s["site_key"]: s["site_code"] for st in snap for s in st["sites"]}  # noqa: E731
     assert by_key(first) == by_key(second)
 
@@ -74,3 +74,18 @@ def test_fetch_follows_pagination():
     got = list(ctgov.fetch_raw_studies("GlaxoSmithKline", "asthma", ["RECRUITING"], client))
     assert got == [{"id": 1}, {"id": 2}]
     assert seen_tokens == [None, "abc"]
+
+
+def test_same_named_sites_in_same_city_get_distinct_keys():
+    b = ctgov.build_snapshot(raw_studies(), COUNTRIES)[1]
+    assert len(b["sites"]) == 2
+    assert len({s["site_key"] for s in b["sites"]}) == 2
+
+
+def test_filters_by_lead_sponsor_and_start_year():
+    keep = ctgov.build_snapshot(raw_studies(), COUNTRIES, "GlaxoSmithKline", 2020)
+    assert [s["nct_id"] for s in keep] == ["NCT90000001", "NCT90000002"]
+    old_dropped = ctgov.build_snapshot(raw_studies(), COUNTRIES, "GlaxoSmithKline", 2022)
+    assert [s["nct_id"] for s in old_dropped] == ["NCT90000001"]  # active studies always kept
+    other = ctgov.build_snapshot(raw_studies(), COUNTRIES, "Someone Else", None)
+    assert other == []
