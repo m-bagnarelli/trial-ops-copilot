@@ -1,0 +1,642 @@
+{
+ "k": 5,
+ "cases": 15,
+ "modes": {
+  "dense": {
+   "hit@1": 0.8,
+   "hit@5": 1.0,
+   "recall@5": 0.933,
+   "mrr": 0.889
+  },
+  "bm25": {
+   "hit@1": 0.733,
+   "hit@5": 0.8,
+   "recall@5": 0.767,
+   "mrr": 0.756
+  },
+  "hybrid": {
+   "hit@1": 0.733,
+   "hit@5": 0.933,
+   "recall@5": 0.9,
+   "mrr": 0.786
+  }
+ },
+ "per_case": {
+  "demo-2": {
+   "dense": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 0.5,
+    "mrr": 1.0,
+    "top": [
+     "SOP-MON-001 §3 Visit frequency",
+     "SOP-MON-001 §7 Visit report",
+     "SOP-MON-001 §5 Scheduling a visit",
+     "SOP-MON-001 §2 Visit types",
+     "SOP-MON-001 §6 During the visit"
+    ]
+   },
+   "bm25": {
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "recall@5": 0.0,
+    "mrr": 0.0,
+    "top": [
+     "SOP-MON-001 §1 Purpose",
+     "SOP-MON-001 §2 Visit types",
+     "SOP-MON-001 §5 Scheduling a visit",
+     "ICH E6(R3) §4.3.7 Technical Support",
+     "ICH E6(R3) Glossary"
+    ]
+   },
+   "hybrid": {
+    "hit@1": 0.0,
+    "hit@5": 1.0,
+    "recall@5": 0.5,
+    "mrr": 0.2,
+    "top": [
+     "SOP-MON-001 §2 Visit types",
+     "SOP-MON-001 §5 Scheduling a visit",
+     "SOP-MON-001 §7 Visit report",
+     "SOP-MON-001 §1 Purpose",
+     "SOP-MON-001 §3 Visit frequency"
+    ]
+   }
+  },
+  "imv-frequency": {
+   "dense": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "SOP-MON-001 §3 Visit frequency",
+     "SOP-MON-001 §7 Visit report",
+     "SOP-MON-001 §2 Visit types",
+     "SOP-MON-001 §4 Overdue sites",
+     "SOP-MON-001 §5 Scheduling a visit"
+    ]
+   },
+   "bm25": {
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "recall@5": 0.0,
+    "mrr": 0.0,
+    "top": [
+     "SOP-MON-001 §2 Visit types",
+     "SOP-ACT-003 §2 CRA assignment",
+     "ICH E6(R3) §3.11.4 Monitoring",
+     "SOP-MON-001 §7 Visit report",
+     "SOP-MON-001 §5 Scheduling a visit"
+    ]
+   },
+   "hybrid": {
+    "hit@1": 0.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 0.3333333333333333,
+    "top": [
+     "SOP-MON-001 §2 Visit types",
+     "SOP-MON-001 §7 Visit report",
+     "SOP-MON-001 §3 Visit frequency",
+     "SOP-MON-001 §5 Scheduling a visit",
+     "ICH E6(R3) §3.11.4 Monitoring"
+    ]
+   }
+  },
+  "overdue-definition": {
+   "dense": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "SOP-MON-001 §4 Overdue sites",
+     "SOP-MON-001 §7 Visit report",
+     "SOP-MON-001 §3 Visit frequency",
+     "SOP-MON-001 §5 Scheduling a visit",
+     "SOP-MON-001 §1 Purpose"
+    ]
+   },
+   "bm25": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "SOP-MON-001 §4 Overdue sites",
+     "SOP-MON-001 §3 Visit frequency",
+     "SOP-MON-001 §2 Visit types",
+     "SOP-MON-001 §7 Visit report",
+     "SOP-MON-001 §5 Scheduling a visit"
+    ]
+   },
+   "hybrid": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "SOP-MON-001 §4 Overdue sites",
+     "SOP-MON-001 §3 Visit frequency",
+     "SOP-MON-001 §7 Visit report",
+     "SOP-MON-001 §5 Scheduling a visit",
+     "SOP-MON-001 §2 Visit types"
+    ]
+   }
+  },
+  "backup-cra": {
+   "dense": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "SOP-ACT-003 §2 CRA assignment",
+     "SOP-MON-001 §4 Overdue sites",
+     "SOP-MON-001 §1 Purpose",
+     "SOP-MON-001 §5 Scheduling a visit",
+     "SOP-MON-001 §6 During the visit"
+    ]
+   },
+   "bm25": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "SOP-MON-001 §4 Overdue sites",
+     "SOP-ACT-003 §2 CRA assignment",
+     "SOP-ACT-003 §3 Activation checklist",
+     "SOP-MON-001 §5 Scheduling a visit",
+     "SOP-MON-001 §6 During the visit"
+    ]
+   },
+   "hybrid": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "SOP-ACT-003 §2 CRA assignment",
+     "SOP-MON-001 §4 Overdue sites",
+     "SOP-MON-001 §5 Scheduling a visit",
+     "SOP-ACT-003 §3 Activation checklist",
+     "SOP-MON-001 §6 During the visit"
+    ]
+   }
+  },
+  "cra-same-country": {
+   "dense": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "SOP-ACT-003 §2 CRA assignment",
+     "SOP-ACT-003 §1 Purpose",
+     "SOP-MON-001 §5 Scheduling a visit",
+     "SOP-MON-001 §6 During the visit",
+     "SOP-MON-001 §1 Purpose"
+    ]
+   },
+   "bm25": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "SOP-ACT-003 §2 CRA assignment",
+     "SOP-MON-001 §4 Overdue sites",
+     "SOP-MON-001 §5 Scheduling a visit",
+     "SOP-ACT-003 §1 Purpose",
+     "SOP-MON-001 §6 During the visit"
+    ]
+   },
+   "hybrid": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "SOP-ACT-003 §2 CRA assignment",
+     "SOP-ACT-003 §1 Purpose",
+     "SOP-MON-001 §5 Scheduling a visit",
+     "SOP-MON-001 §4 Overdue sites",
+     "SOP-MON-001 §6 During the visit"
+    ]
+   }
+  },
+  "deviation-severity": {
+   "dense": {
+    "hit@1": 0.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 0.3333333333333333,
+    "top": [
+     "SOP-DEV-002 §2 Definitions",
+     "SOP-DEV-002 §1 Purpose",
+     "SOP-DEV-002 §3 Classification",
+     "SOP-DEV-002 §4 Recording",
+     "ICH E6(R3) §2.5 Compliance with Protocol"
+    ]
+   },
+   "bm25": {
+    "hit@1": 0.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 0.3333333333333333,
+    "top": [
+     "SOP-DEV-002 §1 Purpose",
+     "SOP-DEV-002 §4 Recording",
+     "SOP-DEV-002 §3 Classification",
+     "SOP-DEV-002 §2 Definitions",
+     "ICH E6(R3) §2.5 Compliance with Protocol"
+    ]
+   },
+   "hybrid": {
+    "hit@1": 0.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 0.25,
+    "top": [
+     "SOP-DEV-002 §1 Purpose",
+     "SOP-DEV-002 §2 Definitions",
+     "SOP-DEV-002 §4 Recording",
+     "SOP-DEV-002 §3 Classification",
+     "ICH E6(R3) §2.5 Compliance with Protocol"
+    ]
+   }
+  },
+  "deviation-deadline": {
+   "dense": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "SOP-DEV-002 §4 Recording",
+     "SOP-DEV-002 §5 Follow-up",
+     "SOP-ESC-004 §2 Escalation levels",
+     "ICH E6(R3) §3.11.4 Monitoring",
+     "SOP-DEV-002 §3 Classification"
+    ]
+   },
+   "bm25": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "SOP-DEV-002 §4 Recording",
+     "SOP-ACT-003 §2 CRA assignment",
+     "SOP-MON-001 §4 Overdue sites",
+     "SOP-ESC-004 §2 Escalation levels",
+     "ICH E6(R3) §3.16.2 Statistical Programming and Data Analysis"
+    ]
+   },
+   "hybrid": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "SOP-DEV-002 §4 Recording",
+     "SOP-ESC-004 §2 Escalation levels",
+     "SOP-DEV-002 §5 Follow-up",
+     "SOP-DEV-002 §3 Classification",
+     "SOP-MON-001 §7 Visit report"
+    ]
+   }
+  },
+  "escalation-director": {
+   "dense": {
+    "hit@1": 0.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 0.5,
+    "top": [
+     "ICH E6(R3) §4.3.7 Technical Support",
+     "SOP-ESC-004 §2 Escalation levels",
+     "ICH E6(R3) §3.13.3 Managing an Immediate Hazard",
+     "SOP-ESC-004 §1 Purpose",
+     "ICH E6(R3) §3.12 Noncompliance"
+    ]
+   },
+   "bm25": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "SOP-ESC-004 §2 Escalation levels",
+     "SOP-ESC-004 §1 Purpose",
+     "SOP-ESC-004 §3 How to escalate",
+     "ICH E6(R3) §2.3 Responsibilities",
+     "ICH E6(R3) §II Principles of ICH GCP"
+    ]
+   },
+   "hybrid": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "SOP-ESC-004 §2 Escalation levels",
+     "SOP-ESC-004 §1 Purpose",
+     "ICH E6(R3) §3.10.1 Risk Management",
+     "ICH E6(R3) §4.3.7 Technical Support",
+     "ICH E6(R3) §3.13.3 Managing an Immediate Hazard"
+    ]
+   }
+  },
+  "visit-report": {
+   "dense": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "SOP-MON-001 §7 Visit report",
+     "SOP-MON-001 §6 During the visit",
+     "SOP-MON-001 §5 Scheduling a visit",
+     "ICH E6(R3) §3.11.4 Monitoring",
+     "ICH E6(R3) §2.3 Responsibilities"
+    ]
+   },
+   "bm25": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 0.5,
+    "mrr": 1.0,
+    "top": [
+     "SOP-MON-001 §7 Visit report",
+     "SOP-MON-001 §5 Scheduling a visit",
+     "SOP-MON-001 §2 Visit types",
+     "SOP-MON-001 §1 Purpose",
+     "SOP-MON-001 §6 During the visit"
+    ]
+   },
+   "hybrid": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "SOP-MON-001 §7 Visit report",
+     "SOP-MON-001 §5 Scheduling a visit",
+     "SOP-MON-001 §6 During the visit",
+     "SOP-MON-001 §1 Purpose",
+     "ICH E6(R3) §3.11.4 Monitoring"
+    ]
+   }
+  },
+  "monitoring-purpose": {
+   "dense": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "ICH E6(R3) §3.11.4 Monitoring",
+     "ICH E6(R3) §3.16.1 Data Handling",
+     "ICH E6(R3) §2.12 Records",
+     "SOP-MON-001 §1 Purpose",
+     "ICH E6(R3) §II Principles of ICH GCP"
+    ]
+   },
+   "bm25": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "ICH E6(R3) §3.11.4 Monitoring",
+     "SOP-ACT-003 §2 CRA assignment",
+     "ICH E6(R3) Glossary",
+     "ICH E6(R3) §2.8 Informed Consent of Trial Participants",
+     "ICH E6(R3) §A.3.7 Summary of Data and Guidance"
+    ]
+   },
+   "hybrid": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "ICH E6(R3) §3.11.4 Monitoring",
+     "ICH E6(R3) §3.16.1 Data Handling",
+     "ICH E6(R3) Glossary",
+     "ICH E6(R3) §2.12 Records",
+     "ICH E6(R3) §2.8 Informed Consent of Trial Participants"
+    ]
+   }
+  },
+  "noncompliance": {
+   "dense": {
+    "hit@1": 0.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 0.5,
+    "top": [
+     "ICH E6(R3) §2.5 Compliance with Protocol",
+     "ICH E6(R3) §3.12 Noncompliance",
+     "ICH E6(R3) §2.12 Records",
+     "ICH E6(R3) §3.7 Investigator Selection",
+     "ICH E6(R3) §3.16.1 Data Handling"
+    ]
+   },
+   "bm25": {
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "recall@5": 0.0,
+    "mrr": 0.0,
+    "top": [
+     "ICH E6(R3) §2.5 Compliance with Protocol",
+     "ICH E6(R3) §1.3 Composition, Functions and Operations",
+     "ICH E6(R3) §3.6 Agreements",
+     "ICH E6(R3) §3.14 Insurance/Indemnification/Compensation to Participants and Investigators",
+     "ICH E6(R3) §2.8 Informed Consent of Trial Participants"
+    ]
+   },
+   "hybrid": {
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "recall@5": 0.0,
+    "mrr": 0.0,
+    "top": [
+     "ICH E6(R3) §2.5 Compliance with Protocol",
+     "ICH E6(R3) §3.16.1 Data Handling",
+     "ICH E6(R3) §3.6 Agreements",
+     "ICH E6(R3) §3.14 Insurance/Indemnification/Compensation to Participants and Investigators",
+     "ICH E6(R3) §2.7.2 Safety Reporting"
+    ]
+   }
+  },
+  "informed-consent": {
+   "dense": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "ICH E6(R3) §2.8 Informed Consent of Trial Participants",
+     "ICH E6(R3) §II Principles of ICH GCP",
+     "ICH E6(R3) Glossary",
+     "ICH E6(R3) §1.2 Responsibilities",
+     "ICH E6(R3) §3.14 Insurance/Indemnification/Compensation to Participants and Investigators"
+    ]
+   },
+   "bm25": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "ICH E6(R3) §2.8 Informed Consent of Trial Participants",
+     "ICH E6(R3) §II Principles of ICH GCP",
+     "ICH E6(R3) §1.2 Responsibilities",
+     "ICH E6(R3) §2.4 Communication with IRB/IEC",
+     "ICH E6(R3) §C.3 Essentiality of Trial Records"
+    ]
+   },
+   "hybrid": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "ICH E6(R3) §2.8 Informed Consent of Trial Participants",
+     "ICH E6(R3) §II Principles of ICH GCP",
+     "ICH E6(R3) §1.2 Responsibilities",
+     "ICH E6(R3) Glossary",
+     "ICH E6(R3) §2.4 Communication with IRB/IEC"
+    ]
+   }
+  },
+  "adverse-event": {
+   "dense": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "ICH E6(R3) Glossary",
+     "ICH E6(R3) §2.7.2 Safety Reporting",
+     "SOP-DEV-002 §3 Classification",
+     "ICH E6(R3) §1.4 Procedures",
+     "ICH E6(R3) §B.9 Assessment of Safety"
+    ]
+   },
+   "bm25": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "ICH E6(R3) Glossary",
+     "ICH E6(R3) §B.9 Assessment of Safety",
+     "ICH E6(R3) §2.7.2 Safety Reporting",
+     "ICH E6(R3) §3.13.2 Safety Reporting",
+     "SOP-DEV-002 §2 Definitions"
+    ]
+   },
+   "hybrid": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "ICH E6(R3) Glossary",
+     "ICH E6(R3) §2.7.2 Safety Reporting",
+     "ICH E6(R3) §B.9 Assessment of Safety",
+     "SOP-DEV-002 §3 Classification",
+     "SOP-DEV-002 §2 Definitions"
+    ]
+   }
+  },
+  "record-retention": {
+   "dense": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "ICH E6(R3) §3.16.3 Record Keeping and Retention",
+     "ICH E6(R3) §C.2 Management of Essential Records",
+     "ICH E6(R3) §2.12 Records",
+     "ICH E6(R3) §3.6 Agreements",
+     "ICH E6(R3) §C.3 Essentiality of Trial Records"
+    ]
+   },
+   "bm25": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "ICH E6(R3) §3.16.3 Record Keeping and Retention",
+     "ICH E6(R3) §2.12 Records",
+     "ICH E6(R3) §C.3 Essentiality of Trial Records",
+     "ICH E6(R3) §C.2 Management of Essential Records",
+     "ICH E6(R3) §C.1 Introduction"
+    ]
+   },
+   "hybrid": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "ICH E6(R3) §3.16.3 Record Keeping and Retention",
+     "ICH E6(R3) §2.12 Records",
+     "ICH E6(R3) §C.2 Management of Essential Records",
+     "ICH E6(R3) §C.1 Introduction",
+     "ICH E6(R3) §C.3 Essentiality of Trial Records"
+    ]
+   }
+  },
+  "risk-management": {
+   "dense": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 0.5,
+    "mrr": 1.0,
+    "top": [
+     "ICH E6(R3) §3.10.1 Risk Management",
+     "ICH E6(R3) §3.1 Trial Design",
+     "ICH E6(R3) §3.16.1 Data Handling",
+     "ICH E6(R3) §3.9 Sponsor Oversight",
+     "ICH E6(R3) §3.11 Quality Assurance and Quality Control"
+    ]
+   },
+   "bm25": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "ICH E6(R3) §3.10.1 Risk Management",
+     "ICH E6(R3) §B.12 Quality Control and Quality Assurance",
+     "ICH E6(R3) §I Introduction",
+     "ICH E6(R3) §II Principles of ICH GCP",
+     "ICH E6(R3) §3.10 Quality Management"
+    ]
+   },
+   "hybrid": {
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "top": [
+     "ICH E6(R3) §3.10.1 Risk Management",
+     "ICH E6(R3) §3.1 Trial Design",
+     "ICH E6(R3) §3.10 Quality Management",
+     "ICH E6(R3) §B.12 Quality Control and Quality Assurance",
+     "ICH E6(R3) §3.11 Quality Assurance and Quality Control"
+    ]
+   }
+  }
+ },
+ "embedding_model": "BAAI/bge-small-en-v1.5"
+}

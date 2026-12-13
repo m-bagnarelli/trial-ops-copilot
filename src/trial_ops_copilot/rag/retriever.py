@@ -1,10 +1,14 @@
-"""Vector index (Qdrant, embedded mode) + BM25, fused with Reciprocal Rank Fusion.
+"""Vector index (Qdrant, embedded mode) + BM25, optionally fused with Reciprocal Rank Fusion.
 
-Why hybrid (class 8 of the course):
+Three modes, compared by the retrieval eval (`make eval-rag`, evals/reports/):
 - Dense vectors find paraphrases: "how often should sites be visited" ~ "IMV every 6 to 8 weeks".
 - BM25 finds exact terms that embeddings blur: "SOP-ESC-004", "IRB/IEC", "§3.11.4".
 - RRF merges both rankings by position, not by score, so the two scales never need tuning:
   score(chunk) = sum over methods of 1 / (RRF_K + rank).
+
+The default is DENSE because it measured best on our corpus (hit@5 1.0, MRR 0.89 vs 0.93 / 0.79
+for hybrid): our questions are paraphrases ("does not comply" vs "Noncompliance"), where BM25
+adds noise. Hybrid stays available for exact identifiers. Re-run the eval if the corpus changes.
 
 Qdrant runs in-process ("local mode", a folder on disk), so there is no extra server to start.
 The chunks are also saved as JSON next to it: BM25 is rebuilt from them in memory at startup.
@@ -29,6 +33,7 @@ INDEX_DIR = Path("data/index")
 COLLECTION = "documents"
 RRF_K = 60
 Mode = Literal["hybrid", "dense", "bm25"]
+DEFAULT_MODE: Mode = "dense"  # chosen from the eval, see the module docstring
 SourceType = Literal["sop", "ich"]
 
 _STOPWORDS = frozenset(
@@ -153,7 +158,7 @@ class Retriever:
         self,
         query: str,
         k: int = 5,
-        mode: Mode = "hybrid",
+        mode: Mode = DEFAULT_MODE,
         source: SourceType | None = None,
         candidates: int = 40,
     ) -> list[Hit]:

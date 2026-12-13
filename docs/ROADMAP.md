@@ -54,17 +54,21 @@ Commands: `make data` (everything) · `make seed` (CTMS only, from the committed
 
 **Done when:** demo questions 1 and 3 (KG part) return correct rows from the query library; graph visible in Neo4j Browser.
 
-### Stage 3 — RAG
+### Stage 3 — RAG  `[x]`
 - [x] Loaders (`rag/documents.py`): SOPs split by `## N.` sections; ICH E6(R3) PDF split with its own table of contents (110 sections, incl. appendices and glossary)
 - [x] Chunking (`rag/chunking.py`): never across sections, paragraph packing up to 1200 chars with one-paragraph overlap, contextual header embedded with each chunk
-- [x] Local embeddings (FastEmbed, `BAAI/bge-small-en-v1.5`, CPU, no API key) + Qdrant in embedded mode (`data/index/`, no server) + BM25, fused with Reciprocal Rank Fusion (`rag/retriever.py`, `make rag`, `make rag-search Q=...`)
+- [x] Local embeddings (FastEmbed, `BAAI/bge-small-en-v1.5`, CPU, no API key, cached in `data/models/`) + Qdrant in embedded mode (`data/index/`, no server) + BM25, fused with Reciprocal Rank Fusion (`rag/retriever.py`, `make rag`, `make rag-search Q=...`)
+- [x] One hit per section; optional `source` filter (`sop` | `ich`)
 - [x] Every hit carries its citation (document + section); `format_context()` numbers the evidence for the Stage 4 synthesizer
 - [x] Retrieval eval (`evals/rag_retrieval.jsonl`, 15 questions; `make eval-rag`): hit@1, hit@5, recall@5 and MRR for dense, BM25 and hybrid
 
 **Done when:** demo question 2 retrieves the right SOP and ICH E6 sections (hit@5 reported in `evals/reports/rag_retrieval.md`).
 
+**Result:** dense hit@5 1.0, MRR 0.89; hybrid 0.93 / 0.79; BM25 0.80 / 0.76. Dense is the default: our questions are paraphrases and BM25 adds noise (`evals/reports/rag_retrieval.md`). Demo question 2 as typed gets SOP-MON-001 §3 at rank 1, but the five short SOP sections crowd ICH E6 §3.11.4 out of the top 5. A standalone query per source ("How often should monitoring visits be performed at trial sites?", `source="ich"`) returns §3.11.4 at rank 1, so that becomes the Stage 4 planner's job.
+
 ### Stage 4 — Informational graph (`query_knowledge`)
 - [ ] LangGraph subgraph: plan (LLM structured output picks KG queries and/or RAG), run retrievers in parallel, synthesize with citations
+- [ ] Planner rewrites the question into standalone RAG queries, one per source when it asks for both ("our SOP and ICH E6"); demo question 2 must cite SOP-MON-001 §3 and ICH E6 §3.11.4
 - [ ] Exposed to the agent as a single tool `query_knowledge(question)`
 - [ ] Tests with a fake LLM for graph wiring; one live smoke test
 

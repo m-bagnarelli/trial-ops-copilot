@@ -11,7 +11,7 @@ The agent decides on its own which route to take: there is no keyword or if/else
 > the public [ClinicalTrials.gov](https://clinicaltrials.gov) registry; every person in the data
 > (CRAs, investigators) is fictional.
 
-**Status:** Stage 3 (RAG) in progress: retrieval built, eval report pending. See [docs/ROADMAP.md](docs/ROADMAP.md).
+**Status:** Stage 3 (RAG) done. See [docs/ROADMAP.md](docs/ROADMAP.md) and [evals/reports/](evals/reports/rag_retrieval.md).
 
 ## Quick start
 
@@ -23,7 +23,7 @@ make data                 # fetch public study data, seed the CTMS, download ICH
 make up                   # Neo4j at http://localhost:7474
 make kg                   # load the Knowledge Graph
 make test-kg              # tests incl. Neo4j integration (wipes the graph)
-make rag                  # build the RAG index (downloads the embedding model once, ~130 MB)
+make rag                  # build the RAG index (downloads the embedding model once, ~70 MB)
 make rag-search Q="How often should sites be visited?"
 make eval-rag             # retrieval metrics -> evals/reports/rag_retrieval.md
 ```

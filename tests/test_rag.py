@@ -198,7 +198,7 @@ def test_search_modes_find_the_right_section(retriever):
 
 
 def test_hybrid_score_is_reciprocal_rank_fusion(retriever):
-    hit = retriever.search("project director escalate", k=1)[0]
+    hit = retriever.search("project director escalate", k=1, mode="hybrid")[0]
     expected = sum(1 / (RRF_K + r) for r in (hit.dense_rank, hit.bm25_rank) if r)
     assert hit.score == pytest.approx(expected, abs=1e-5)
     assert hit.bm25_rank == 1

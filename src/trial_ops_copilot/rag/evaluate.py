@@ -20,7 +20,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
-from trial_ops_copilot.rag.retriever import Hit, Mode, Retriever
+from trial_ops_copilot.rag.retriever import DEFAULT_MODE, Hit, Mode, Retriever
 
 DATASET = Path("evals/rag_retrieval.jsonl")
 REPORT_DIR = Path("evals/reports")
@@ -84,10 +84,15 @@ def to_markdown(report: dict, cases: list[Case], model: str) -> str:
     ]
     for mode, m in report["modes"].items():
         out.append(f"| {mode} | {m['hit@1']} | {m['hit@5']} | {m['recall@5']} | {m['mrr']} |")
-    out += ["", "## Hybrid, per question", "", "| Question | Expected | hit@5 | Top 1 |"]
+    out += [
+        "",
+        f"## {DEFAULT_MODE.capitalize()} (default mode), per question",
+        "",
+        "| Question | Expected | hit@5 | Top 1 |",
+    ]
     out.append("| --- | --- | --- | --- |")
     for case in cases:
-        row = report["per_case"][case.id]["hybrid"]
+        row = report["per_case"][case.id][DEFAULT_MODE]
         mark = "✅" if row["hit@5"] else "❌"
         top1 = row["top"][0] if row["top"] else "-"
         out.append(f"| {case.question} | {', '.join(case.expected)} | {mark} | {top1} |")
@@ -119,7 +124,7 @@ def main(argv: list[str] | None = None) -> None:
     (args.out / "rag_retrieval.json").write_text(json.dumps(report, indent=1, ensure_ascii=False))
     md = to_markdown(report, cases, embedder.model_name)
     (args.out / "rag_retrieval.md").write_text(md)
-    print(md.split("## Hybrid")[0])
+    print(md.split("\n## ")[0])
     print(f"Full report: {args.out / 'rag_retrieval.md'}")
 
 

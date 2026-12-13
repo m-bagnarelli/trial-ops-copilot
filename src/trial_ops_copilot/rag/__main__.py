@@ -26,7 +26,7 @@ def main(argv: list[str] | None = None) -> None:
     s = sub.add_parser("search", help="query the index")
     s.add_argument("query")
     s.add_argument("-k", type=int, default=5)
-    s.add_argument("--mode", choices=["hybrid", "dense", "bm25"], default="hybrid")
+    s.add_argument("--mode", choices=["hybrid", "dense", "bm25"], default="dense")
     s.add_argument("--source", choices=["sop", "ich"], help="only our SOPs or only ICH E6")
     args = ap.parse_args(argv)
 
