@@ -1,0 +1,52 @@
+{
+  "studies": [
+    {
+      "protocolSection": {
+        "identificationModule": {"nctId": "NCT90000001", "briefTitle": "Fictional Asthma Study A"},
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "startDateStruct": {"date": "2025-03"},
+          "completionDateStruct": {"date": "2027-06"}
+        },
+        "sponsorCollaboratorsModule": {"leadSponsor": {"name": "GlaxoSmithKline"}},
+        "conditionsModule": {"conditions": ["Asthma"]},
+        "designModule": {"phases": ["PHASE3"], "enrollmentInfo": {"count": 420}},
+        "armsInterventionsModule": {"interventions": [{"type": "DRUG", "name": "Drug X"}]},
+        "contactsLocationsModule": {
+          "centralContacts": [{"name": "Real Person", "email": "person@example.org"}],
+          "overallOfficials": [{"name": "Dr. Somebody", "role": "STUDY_DIRECTOR"}],
+          "locations": [
+            {
+              "facility": "Hospital Uno", "city": "Buenos Aires", "country": "Argentina",
+              "status": "RECRUITING",
+              "contacts": [{"name": "Site Contact", "phone": "123"}]
+            },
+            {"facility": "Clinica Dos", "city": "Rosario", "country": "Argentina", "status": "RECRUITING"},
+            {"facility": "Some US Site", "city": "Boston", "country": "United States", "status": "RECRUITING"}
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {"nctId": "NCT90000002", "briefTitle": "Fictional COPD Study B"},
+        "statusModule": {"overallStatus": "COMPLETED"},
+        "sponsorCollaboratorsModule": {"leadSponsor": {"name": "GlaxoSmithKline"}},
+        "conditionsModule": {"conditions": ["COPD"]},
+        "designModule": {"phases": ["PHASE2", "PHASE3"]},
+        "contactsLocationsModule": {
+          "locations": [{"facility": "Hospital Tres", "city": "Madrid", "country": "Spain"}]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {"nctId": "NCT90000003", "briefTitle": "US-only study"},
+        "statusModule": {"overallStatus": "RECRUITING"},
+        "contactsLocationsModule": {
+          "locations": [{"facility": "US Only", "city": "Austin", "country": "United States"}]
+        }
+      }
+    }
+  ]
+}

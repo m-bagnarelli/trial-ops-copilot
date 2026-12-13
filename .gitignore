@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+*.egg-info/
+# generated data (rebuilt by `make data`)
+data/ctms/*.db
+data/index/
+data/docs/ich/
+.langgraph_api/
+.DS_Store

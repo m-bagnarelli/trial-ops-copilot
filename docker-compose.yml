@@ -1,0 +1,14 @@
+# Local services. More are added per stage (MCP server, agent, UI): see docs/ROADMAP.md.
+services:
+  neo4j:
+    image: neo4j:5
+    ports:
+      - "7474:7474"   # Neo4j Browser
+      - "7687:7687"   # Bolt
+    environment:
+      NEO4J_AUTH: ${NEO4J_USER:-neo4j}/${NEO4J_PASSWORD:-change-me-locally}
+    volumes:
+      - neo4j-data:/data
+
+volumes:
+  neo4j-data:

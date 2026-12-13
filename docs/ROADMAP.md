@@ -1,0 +1,117 @@
+# Trial Ops Copilot — Roadmap
+
+Chat assistant for clinical-operations teams at a CRO. It answers questions about studies,
+sites and monitoring rules (RAG + Knowledge Graph through one central LangGraph flow) and
+performs operational actions (schedule a monitoring visit, log a protocol deviation, assign a
+CRA) **only** through an MCP Server. Built for the CraftLabs AI challenge.
+
+Design doc: https://claude.ai/artifact/KHNm8B51jZezqZqAzfhHE8
+
+> Demo project. Not affiliated with any sponsor or CRO. Study-level data comes from the public
+> ClinicalTrials.gov registry; every person (CRA, investigator) is fictional.
+
+## Guiding rules
+
+- The LLM picks the route through tool-calling. No `if/else` or keyword routing anywhere in the agent.
+- Informational flow (RAG + KG) never writes. The MCP Server is the only writer, and it writes only to the CTMS.
+- New MCP tools appear in the agent without touching agent code.
+- Every stage ends with something runnable and a test. Small increments.
+- No secrets in the repo; everything through `.env`.
+
+## Stages
+
+Status: `[ ]` todo · `[~]` in progress · `[x]` done
+
+### Stage 0 — Project skeleton  `[x]`
+- [x] Git repo `trial-ops-copilot`, `.gitignore`, README stub with disclaimer (license: to decide)
+- [x] `pyproject.toml` managed with `uv` (Python 3.12), `ruff` + `pytest` configured
+- [x] Package layout: `src/trial_ops_copilot/{agent,knowledge,kg,rag,mcp_actions,ctms,data}` + `config.py`
+- [x] `.env.example` (LLM provider + key, Neo4j URL, MCP URL)
+- [x] `docker-compose.yml` with Neo4j (other services are added in later stages)
+- [x] `Makefile` targets: `setup`, `test`, `lint`, `fmt`, `data`, `seed`, `up`, `down`
+- [x] GitHub Actions: lint + tests on push
+
+**Done when:** `make setup && make test` passes on a clean clone.
+
+### Stage 1 — Data  `[~]`
+- [x] `trial_ops_copilot.data.ctgov`: ClinicalTrials.gov API v2, GSK-sponsored respiratory studies (asthma, COPD) in Argentina, Spain, Mexico, Poland. Keeps only study, phase, status, condition, intervention, site, city, country. **No person names or contacts** (requested fields exclude them and the normalizer drops them; tested).
+- [ ] Run it and commit the normalized snapshot `data/trials/studies.json` (the demo never depends on the live API)
+- [x] CTMS schema in SQLite (`ctms/schema.sql`): `studies`, `sites`, `cras`, `site_assignments`, `monitoring_visits`, `protocol_deviations`
+- [x] `trial_ops_copilot.ctms.seed`: fictional CRAs (primary + backup per site, same country), visit history, ~15% overdue sites, site 0042 always overdue, a few open deviations. Deterministic.
+- [x] 4 synthetic SOPs in `data/docs/sops/` (monitoring visits, deviations, site activation + CRA assignment, escalation)
+- [x] `trial_ops_copilot.data.ich`: download the public ICH E6(R3) guideline (not committed)
+
+Commands: `make data` (everything) · `make seed` (CTMS only, from the committed snapshot).
+
+**Done when:** `make data` builds everything from scratch and a test checks counts and that no personal fields exist.
+
+### Stage 2 — Knowledge Graph
+- [ ] Neo4j loader: Sponsor, Study, Condition, Intervention, Site, Country, CRA nodes and their relationships
+- [ ] Dynamic edges (MONITORS, LAST_VISITED) refreshed from the CTMS
+- [ ] Parametrized query library (no free-form Cypher from the LLM): studies by filter, sites of a study, CRA of a site, backup CRAs in a country, overdue sites
+- [ ] Tests against a Neo4j test container (or a small fixture graph)
+
+**Done when:** demo questions 1 and 3 (KG part) return correct rows from the query library; graph visible in Neo4j Browser.
+
+### Stage 3 — RAG
+- [ ] Loaders for ICH E6 (PDF) and SOPs (Markdown), chunking with section metadata
+- [ ] Embeddings + Chroma index, hybrid retrieval (BM25 + vectors)
+- [ ] Answers carry citations (document + section)
+- [ ] Small retrieval eval: 10 questions with the expected section
+
+**Done when:** demo question 2 retrieves the right SOP and ICH E6 sections (hit@5 reported).
+
+### Stage 4 — Informational graph (`query_knowledge`)
+- [ ] LangGraph subgraph: plan (LLM structured output picks KG queries and/or RAG), run retrievers in parallel, synthesize with citations
+- [ ] Exposed to the agent as a single tool `query_knowledge(question)`
+- [ ] Tests with a fake LLM for graph wiring; one live smoke test
+
+**Done when:** demo questions 1–3 are answered end to end through the subgraph.
+
+### Stage 5 — MCP action server
+- [ ] FastMCP server (streamable HTTP) with `schedule_monitoring_visit`, `log_protocol_deviation`, `assign_cra`
+- [ ] Pydantic input/output models → correct MCP JSON schemas; validation and clear errors (unknown site, date in the past, CRA not in country)
+- [ ] Writes go only to the CTMS
+- [ ] Contract tests using the MCP client (list tools, call tools, error cases)
+- [ ] Added to `docker-compose.yml`
+
+**Done when:** MCP Inspector lists the three tools and the contract tests pass.
+
+### Stage 6 — Agent + UI
+- [ ] LangGraph agent: tool-calling loop (agent → tools → agent), tools = `query_knowledge` + MCP tools loaded at runtime with `langchain-mcp-adapters`
+- [ ] Checkpointer for conversation memory
+- [ ] Optional human confirmation (`interrupt()`) before any MCP tool, regardless of its name
+- [ ] `langgraph.json` + `langgraph dev`; connect Agent Chat UI
+- [ ] Test that asserts the graph has no content-based conditional edges
+- [ ] Agent and UI added to `docker-compose.yml`
+
+**Done when:** the full 5-message demo runs in Agent Chat UI.
+
+### Stage 7 — Extensibility proof
+- [ ] Add `reassign_cra` to the MCP Server only; restart that service; the agent uses it with zero agent changes
+- [ ] Documented as a step of the demo
+
+### Stage 8 — Copilot as an MCP Server (optional part of the challenge)
+- [ ] Second MCP server exposing `ask_trial_copilot(question)` that runs the whole agent
+- [ ] `.vscode/mcp.json` so VS Code / GitHub Copilot can use it
+- [ ] Demo question 1 asked from VS Code
+
+### Stage 9 — Evaluation and tracing
+- [ ] 25 labeled questions (informational KG / RAG / mixed, action, out of scope)
+- [ ] Metrics: route accuracy (right tool family), action correctness, answer checks, latency, cost
+- [ ] Traces in LangSmith or Langfuse; results table in `evals/results/`
+
+### Stage 10 — Delivery
+- [ ] README in English: problem, architecture diagram, how each challenge criterion is met, setup, demo script, limitations
+- [ ] Architecture decisions in `docs/decisions.md`
+- [ ] 3–5 minute demo video
+- [ ] Tag `v1.0`
+
+## Demo script (target)
+
+1. "Which phase 3 asthma studies are running in Argentina, and who monitors each site?" → KG
+2. "How often should those sites be visited according to our SOP and ICH E6?" → RAG
+3. "Site 0042 had no visit in 10 weeks. Is that a problem, and who is the backup CRA in that country?" → KG + RAG
+4. "Schedule a monitoring visit at site 0042 for Nov 20 with Ana Ruiz" → MCP `schedule_monitoring_visit`
+5. "Log a protocol deviation: patient visit out of window at site 0042" → MCP `log_protocol_deviation`
+6. Add `reassign_cra` to the MCP Server and use it without touching the agent
