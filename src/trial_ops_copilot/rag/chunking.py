@@ -33,6 +33,11 @@ class Chunk:
     page: int | None = None
 
     @property
+    def source_type(self) -> str:
+        """ "sop" (our procedures) or "ich" (the regulatory guideline)."""
+        return "sop" if self.doc_id.startswith("SOP-") else "ich"
+
+    @property
     def location(self) -> str:
         """Section label, e.g. '§3 Visit frequency' (just 'Glossary' if unnumbered)."""
         if self.section == self.title:

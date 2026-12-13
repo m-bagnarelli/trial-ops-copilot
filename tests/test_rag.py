@@ -177,6 +177,7 @@ def test_hashing_embedder_is_deterministic_and_normalised():
 
 CORPUS = [
     _section("Interim monitoring visits happen every 6 to 8 weeks.", "3"),
+    Section(ICH_DOC_ID, "GCP", "3.11.4", "Monitoring", "Monitoring visits by the sponsor.", "x"),
     _section("Protocol deviations are classified as minor, major or critical.", "4"),
     _section("Escalate to the Project Director within one business day.", "5"),
     _section("The visit report is approved by the CTM.", "6"),
@@ -255,3 +256,20 @@ def test_format_context_numbers_evidence_with_citations(retriever):
     ctx = format_context(hits)
     assert ctx.startswith(f"[1] {hits[0].citation}\n")
     assert f"[2] {hits[1].citation}" in ctx
+
+
+def test_source_filter_and_one_hit_per_section(tmp_path: Path):
+    long_text = "\n\n".join(f"Monitoring visit paragraph {i}. " + "word " * 50 for i in range(6))
+    chunks = chunk_sections(CORPUS + [_section(long_text, "9")], max_chars=400)
+    client = build_index(chunks, HashingEmbedder(), tmp_path, client=QdrantClient(":memory:"))
+    r = Retriever(chunks, HashingEmbedder(), client)
+
+    hits = r.search("monitoring visit", k=10)
+    sections = [(h.chunk.doc_id, h.chunk.section) for h in hits]
+    assert len(sections) == len(set(sections))  # no section twice
+
+    for mode in ("dense", "bm25", "hybrid"):
+        ich = r.search("monitoring visit", k=3, mode=mode, source="ich")
+        assert [h.citation for h in ich] == ["ICH E6(R3) §3.11.4 Monitoring"], mode
+        sop = r.search("monitoring visit", k=10, mode=mode, source="sop")
+        assert sop and all(h.chunk.source_type == "sop" for h in sop), mode

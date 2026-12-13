@@ -27,11 +27,14 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("query")
     s.add_argument("-k", type=int, default=5)
     s.add_argument("--mode", choices=["hybrid", "dense", "bm25"], default="hybrid")
+    s.add_argument("--source", choices=["sop", "ich"], help="only our SOPs or only ICH E6")
     args = ap.parse_args(argv)
 
     settings = get_settings()
     embedder = build_embedder(
-        args.embeddings or settings.embeddings_provider, settings.embeddings_model
+        args.embeddings or settings.embeddings_provider,
+        settings.embeddings_model,
+        str(settings.embeddings_cache_dir),
     )
 
     if args.cmd == "build":
@@ -49,7 +52,9 @@ def main(argv: list[str] | None = None) -> None:
         return
 
     retriever = Retriever.load(embedder, settings.rag_index_dir)
-    for n, hit in enumerate(retriever.search(args.query, k=args.k, mode=args.mode), start=1):
+    for n, hit in enumerate(
+        retriever.search(args.query, k=args.k, mode=args.mode, source=args.source), start=1
+    ):
         ranks = f"dense #{hit.dense_rank or '-'} · bm25 #{hit.bm25_rank or '-'}"
         print(f"[{n}] {hit.citation}  (score {hit.score}, {ranks})")
         print("    " + hit.chunk.text[:220].replace("\n", " ") + "…\n")

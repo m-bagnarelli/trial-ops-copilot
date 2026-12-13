@@ -29,6 +29,7 @@ INDEX_DIR = Path("data/index")
 COLLECTION = "documents"
 RRF_K = 60
 Mode = Literal["hybrid", "dense", "bm25"]
+SourceType = Literal["sop", "ich"]
 
 _STOPWORDS = frozenset(
     "a an and are as at be by for from has have how in is it of on or should that the this to "
@@ -88,7 +89,9 @@ def build_index(
         client.upsert(
             COLLECTION,
             points=[
-                models.PointStruct(id=start + i, vector=v, payload={"chunk_id": c.id})
+                models.PointStruct(
+                    id=start + i, vector=v, payload={"chunk_id": c.id, "source_type": c.source_type}
+                )
                 for i, (c, v) in enumerate(zip(batch, vectors, strict=True))
             ],
         )
@@ -126,22 +129,42 @@ class Retriever:
         chunks = [Chunk(**c) for c in meta["chunks"]]
         return cls(chunks, embedder, QdrantClient(path=str(index_dir / "qdrant")))
 
-    def dense_ranking(self, query: str, limit: int) -> list[int]:
+    def dense_ranking(self, query: str, limit: int, source: SourceType | None = None) -> list[int]:
+        flt = None
+        if source:
+            flt = models.Filter(
+                must=[
+                    models.FieldCondition(key="source_type", match=models.MatchValue(value=source))
+                ]
+            )
         res = self.client.query_points(
-            COLLECTION, query=self.embedder.embed_query(query), limit=limit
+            COLLECTION, query=self.embedder.embed_query(query), query_filter=flt, limit=limit
         )
         return [int(p.id) for p in res.points]
 
-    def bm25_ranking(self, query: str, limit: int) -> list[int]:
+    def bm25_ranking(self, query: str, limit: int, source: SourceType | None = None) -> list[int]:
         scores = self._bm25.get_scores(tokenize(query))
         order = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)
+        if source:
+            order = [i for i in order if self.chunks[i].source_type == source]
         return [i for i in order[:limit] if scores[i] > 0]
 
     def search(
-        self, query: str, k: int = 5, mode: Mode = "hybrid", candidates: int = 30
+        self,
+        query: str,
+        k: int = 5,
+        mode: Mode = "hybrid",
+        source: SourceType | None = None,
+        candidates: int = 40,
     ) -> list[Hit]:
-        dense = self.dense_ranking(query, candidates) if mode in ("hybrid", "dense") else []
-        sparse = self.bm25_ranking(query, candidates) if mode in ("hybrid", "bm25") else []
+        """Top-k chunks, at most one per section (the unit we cite).
+
+        `source` restricts the search to our SOPs or to ICH E6. The Stage 4 planner uses it
+        for questions like "according to our SOP and ICH E6": one search per source, so the
+        SOP (short, very on-topic) cannot crowd the guideline out of the top k.
+        """
+        dense = self.dense_ranking(query, candidates, source) if mode != "bm25" else []
+        sparse = self.bm25_ranking(query, candidates, source) if mode != "dense" else []
         dense_pos = {idx: r for r, idx in enumerate(dense, start=1)}
         bm25_pos = {idx: r for r, idx in enumerate(sparse, start=1)}
 
@@ -150,11 +173,17 @@ class Retriever:
             for idx, rank in positions.items():
                 scores[idx] = scores.get(idx, 0.0) + 1.0 / (RRF_K + rank)
 
-        best = sorted(scores, key=lambda i: scores[i], reverse=True)[:k]
-        return [
-            Hit(self.chunks[i], round(scores[i], 5), dense_pos.get(i), bm25_pos.get(i))
-            for i in best
-        ]
+        hits: list[Hit] = []
+        seen: set[tuple[str, str]] = set()
+        for i in sorted(scores, key=lambda i: scores[i], reverse=True):
+            chunk = self.chunks[i]
+            if (chunk.doc_id, chunk.section) in seen:
+                continue  # a better chunk of this section is already in
+            seen.add((chunk.doc_id, chunk.section))
+            hits.append(Hit(chunk, round(scores[i], 5), dense_pos.get(i), bm25_pos.get(i)))
+            if len(hits) == k:
+                break
+        return hits
 
 
 def format_context(hits: list[Hit]) -> str:

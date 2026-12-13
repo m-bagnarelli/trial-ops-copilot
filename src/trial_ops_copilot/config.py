@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     # RAG: "local" runs BAAI/bge-small-en-v1.5 on the CPU; "hashing" is an offline smoke mode
     embeddings_provider: Literal["local", "hashing"] = "local"
     embeddings_model: str = "BAAI/bge-small-en-v1.5"
+    embeddings_cache_dir: Path = Path("data/models")
     rag_index_dir: Path = Path("data/index")
 
     ctms_db_path: Path = Path("data/ctms/ctms.db")

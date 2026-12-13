@@ -10,6 +10,7 @@ dist/
 # generated data (rebuilt by `make data`)
 data/ctms/*.db
 data/index/
+data/models/
 data/docs/ich/
 .langgraph_api/
 .DS_Store

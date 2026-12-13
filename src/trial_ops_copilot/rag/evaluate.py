@@ -106,7 +106,9 @@ def main(argv: list[str] | None = None) -> None:
 
     settings = get_settings()
     embedder = build_embedder(
-        args.embeddings or settings.embeddings_provider, settings.embeddings_model
+        args.embeddings or settings.embeddings_provider,
+        settings.embeddings_model,
+        str(settings.embeddings_cache_dir),
     )
     retriever = Retriever.load(embedder, settings.rag_index_dir)
     cases = load_cases(args.dataset)

@@ -1,7 +1,7 @@
 """Embedding providers behind one small interface.
 
 - `local` (default): FastEmbed running `BAAI/bge-small-en-v1.5` on the CPU with ONNX Runtime.
-  No API key, no cost, ~130 MB downloaded once from Hugging Face on first use. Same idea as the
+  No API key, no cost, ~70 MB downloaded once from Hugging Face into data/models/. Same idea as the
   sentence-transformers models of class 5, without installing PyTorch.
 - `hashing`: deterministic bag-of-words vectors. Not semantic at all; used by the tests and as
   an offline smoke mode (like the course's `DeterministicSemanticEmbeddings`).
@@ -73,9 +73,11 @@ class HashingEmbedder:
         return self._vector(text)
 
 
-def build_embedder(provider: str = "local", model: str | None = None) -> Embedder:
+def build_embedder(
+    provider: str = "local", model: str | None = None, cache_dir: str | None = None
+) -> Embedder:
     if provider == "local":
-        return FastEmbedEmbedder(model or DEFAULT_LOCAL_MODEL)
+        return FastEmbedEmbedder(model or DEFAULT_LOCAL_MODEL, cache_dir=cache_dir)
     if provider == "hashing":
         return HashingEmbedder()
     raise ValueError(f"Unknown embeddings provider {provider!r} (use 'local' or 'hashing')")
