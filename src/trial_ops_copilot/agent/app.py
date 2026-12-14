@@ -7,6 +7,7 @@ MCP tool list is discovered again every time: restart only the MCP server to add
 from __future__ import annotations
 
 import logging
+from typing import Any
 
 from langchain.mcp import MCPAdapter
 from langchain_core.tools import BaseTool
@@ -30,11 +31,18 @@ async def load_action_tools(url: str | None = None) -> list[BaseTool]:
         return []
 
 
-async def make_graph():
+async def build_copilot(checkpointer: Any = None):
+    """The full copilot with the live MCP tools; `checkpointer` keeps paused runs (HITL)."""
     s = get_settings()
     return build_agent(
         get_chat_model(s, max_tokens=4096),
         [query_knowledge],
         await load_action_tools(s.mcp_actions_url),
         require_approval=s.require_action_approval,
+        checkpointer=checkpointer,
     )
+
+
+async def make_graph():
+    """Factory for `langgraph dev` (it brings its own checkpointer)."""
+    return await build_copilot()

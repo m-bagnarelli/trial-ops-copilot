@@ -30,6 +30,7 @@ class Settings(BaseSettings):
     mcp_actions_url: str = "http://localhost:8001/mcp"  # where the agent finds the server
     mcp_host: str = "127.0.0.1"  # where the server listens (0.0.0.0 inside Docker)
     mcp_port: int = 8001
+    copilot_mcp_port: int = 8002  # Stage 8: the copilot itself as an MCP server
     # Human in the loop: pause before every MCP (write) tool for approve / edit / reject
     require_action_approval: bool = True
 

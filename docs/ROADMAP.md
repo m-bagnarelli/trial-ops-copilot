@@ -102,9 +102,10 @@ Commands: `make data` (everything) · `make seed` (CTMS only, from the committed
 - [x] Documented as a step of the demo; the Stage 7 commit touches no file under `agent/` or `knowledge/`
 
 ### Stage 8 — Copilot as an MCP Server (optional part of the challenge)
-- [ ] Second MCP server exposing `ask_trial_copilot(question)` that runs the whole agent
-- [ ] `.vscode/mcp.json` so VS Code / GitHub Copilot can use it
-- [ ] Demo question 1 asked from VS Code
+- [x] Second MCP server (`copilot_mcp/`, `make copilot-mcp`, :8002) exposing `ask_trial_copilot(question, conversation_id?)` that runs the whole agent; conversations persist in a checkpointer so follow-ups keep context
+- [x] Human approval kept over MCP: `ask_trial_copilot` is read-only and returns write actions as `needs_approval`; `review_pending_action(conversation_id, approve|edit|reject)` (a write tool, so VS Code asks for confirmation too) resumes the paused run
+- [x] `.mcp.json` (Copilot native format) and `.vscode/mcp.json` (older VS Code format) so VS Code / GitHub Copilot finds it; service in `docker-compose.yml` (profile `app`)
+- [ ] Demo question 1 asked from VS Code (pending live test)
 
 ### Stage 9 — Evaluation and tracing
 - [ ] 25 labeled questions (informational KG / RAG / mixed, action, out of scope)

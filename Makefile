@@ -1,4 +1,4 @@
-.PHONY: setup test test-kg lint fmt up down data seed kg kg-refresh rag rag-search eval-rag ask smoke mcp up-all agent chat
+.PHONY: setup test test-kg lint fmt up down data seed kg kg-refresh rag rag-search eval-rag ask smoke mcp up-all agent chat copilot-mcp
 
 setup:            ## install dependencies into .venv
 	uv sync
@@ -63,3 +63,6 @@ agent:            ## LangGraph dev server for Agent Chat UI: http://localhost:20
 
 chat:             ## chat with the copilot in the terminal (needs `make mcp` running)
 	uv run python -m trial_ops_copilot.agent
+
+copilot-mcp:      ## the copilot as an MCP server for VS Code: http://localhost:8002/mcp (Stage 8)
+	uv run python -m trial_ops_copilot.copilot_mcp

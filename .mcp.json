@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "trial-ops-copilot": {
+      "type": "http",
+      "url": "http://localhost:8002/mcp",
+      "tools": ["*"]
+    }
+  }
+}

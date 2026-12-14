@@ -56,5 +56,25 @@ services:
       mcp-actions:
         condition: service_started
 
+  # Stage 8: the whole copilot as an MCP server for VS Code / Copilot (http://localhost:8002/mcp).
+  copilot-mcp:
+    profiles: ["app"]
+    build: .
+    command: ["python", "-m", "trial_ops_copilot.copilot_mcp", "--host", "0.0.0.0"]
+    ports:
+      - "8002:8002"
+    env_file: .env
+    environment:
+      NEO4J_URI: bolt://neo4j:7687
+      MCP_ACTIONS_URL: http://mcp-actions:8001/mcp
+      CTMS_DB_PATH: /app/data/ctms/ctms.db
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      neo4j:
+        condition: service_healthy
+      mcp-actions:
+        condition: service_started
+
 volumes:
   neo4j-data:

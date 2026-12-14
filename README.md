@@ -11,7 +11,7 @@ The agent decides on its own which route to take: there is no keyword or if/else
 > the public [ClinicalTrials.gov](https://clinicaltrials.gov) registry; every person in the data
 > (CRAs, investigators) is fictional.
 
-**Status:** Stage 7 (extensibility proof) done; live demo of Stage 6 pending. See [docs/ROADMAP.md](docs/ROADMAP.md) and [evals/reports/](evals/reports/rag_retrieval.md).
+**Status:** Stage 8 (copilot as an MCP server for VS Code) built; live demo of Stages 6 and 8 pending. See [docs/ROADMAP.md](docs/ROADMAP.md) and [evals/reports/](evals/reports/rag_retrieval.md).
 
 ## Quick start
 
@@ -47,6 +47,23 @@ agent in Docker instead.
 Inspect the MCP server with the [MCP Inspector](https://github.com/modelcontextprotocol/inspector):
 `npx @modelcontextprotocol/inspector`, transport "Streamable HTTP", URL `http://localhost:8001/mcp`.
 
+### Use the copilot from VS Code (GitHub Copilot agent mode)
+
+```bash
+make mcp                         # terminal 1: MCP action server (:8001)
+make copilot-mcp                 # terminal 2: the copilot as an MCP server (:8002)
+```
+
+Open this folder in VS Code: `.mcp.json` (and `.vscode/mcp.json` for older versions) registers
+`trial-ops-copilot` at `http://localhost:8002/mcp`. Start it from the MCP servers view, then ask
+in Copilot Chat (agent mode), e.g. "Ask the trial copilot which sites of the asthma study are
+overdue for a monitoring visit". Tools:
+
+- `ask_trial_copilot(question, conversation_id?)`: the full agent (KG + RAG with citations).
+  It never writes: a requested action comes back as `needs_approval` with the pending action.
+- `review_pending_action(conversation_id, decision)`: approve / edit / reject that action. It is
+  a write tool, so VS Code asks you to confirm before it runs.
+
 Requirements: Python 3.12+, [uv](https://docs.astral.sh/uv/), Docker.
 
 ## Layout
@@ -58,6 +75,7 @@ src/trial_ops_copilot/
   kg/           graph model, Neo4j loader, parametrized query library (Stage 2)
   rag/          loaders, chunking, embeddings, hybrid retrieval, eval (Stage 3)
   mcp_actions/  MCP Server, the only writer: actions.py (SOP rules) + server.py (Stage 5)
+  copilot_mcp/  the whole copilot as an MCP server for VS Code / Copilot (Stage 8)
   ctms/         simulated CTMS on SQLite (Stage 1)
   data/         ClinicalTrials.gov + ICH E6 downloaders (Stage 1)
   config.py     settings from .env
