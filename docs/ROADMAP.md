@@ -108,9 +108,11 @@ Commands: `make data` (everything) · `make seed` (CTMS only, from the committed
 - [ ] Demo question 1 asked from VS Code (pending live test)
 
 ### Stage 9 — Evaluation and tracing
-- [ ] 25 labeled questions (informational KG / RAG / mixed, action, out of scope)
-- [ ] Metrics: route accuracy (right tool family), action correctness, answer checks, latency, cost
-- [ ] Traces in LangSmith or Langfuse; results table in `evals/results/`
+- [x] 27 labeled cases in `evals/copilot_cases.jsonl`: KG 8 (one follow-up with conversation history), RAG 7, mixed 3, action 6, out of scope 3; expected facts taken from the data, not from model output
+- [x] `make eval` (`agent/evaluate.py`): deterministic checks, no LLM judge: route (right tools, no extra), cited source families, KG queries used, document citations, action name + arguments, answer facts; latency p50/p95 and cost from token usage of every LLM call (agent + planner + synthesizer)
+- [x] Actions are proposed, never executed: approval is forced on and the eval reads the call from the interrupt, so the CTMS is untouched
+- [x] Traces in LangSmith when `LANGSMITH_TRACING=true` (each case tagged with its id and category); results in `evals/results/copilot_eval.{md,json}`
+- [ ] First live run on the Mac (pending, needs the API key)
 
 ### Stage 10 — Delivery
 - [ ] README in English: problem, architecture diagram, how each challenge criterion is met, setup, demo script, limitations

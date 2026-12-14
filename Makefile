@@ -1,4 +1,4 @@
-.PHONY: setup test test-kg lint fmt up down data seed kg kg-refresh rag rag-search eval-rag ask smoke mcp up-all agent chat copilot-mcp
+.PHONY: setup test test-kg lint fmt up down data seed kg kg-refresh rag rag-search eval-rag ask smoke mcp up-all agent chat copilot-mcp eval
 
 setup:            ## install dependencies into .venv
 	uv sync
@@ -66,3 +66,6 @@ chat:             ## chat with the copilot in the terminal (needs `make mcp` run
 
 copilot-mcp:      ## the copilot as an MCP server for VS Code: http://localhost:8002/mcp (Stage 8)
 	uv run python -m trial_ops_copilot.copilot_mcp
+
+eval:             ## end-to-end eval of the agent (needs `make mcp`; costs API calls) -> evals/results/
+	uv run python -m trial_ops_copilot.agent.evaluate $(ARGS)

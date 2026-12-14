@@ -11,7 +11,7 @@ The agent decides on its own which route to take: there is no keyword or if/else
 > the public [ClinicalTrials.gov](https://clinicaltrials.gov) registry; every person in the data
 > (CRAs, investigators) is fictional.
 
-**Status:** Stage 8 (copilot as an MCP server for VS Code) built; live demo of Stages 6 and 8 pending. See [docs/ROADMAP.md](docs/ROADMAP.md) and [evals/reports/](evals/reports/rag_retrieval.md).
+**Status:** Stage 9 (end-to-end eval) built; live demo of Stages 6 and 8 and the first eval run pending. See [docs/ROADMAP.md](docs/ROADMAP.md) and [evals/reports/](evals/reports/rag_retrieval.md).
 
 ## Quick start
 
@@ -29,6 +29,7 @@ make eval-rag             # retrieval metrics -> evals/reports/rag_retrieval.md
 make ask Q="Site 0006 had no visit in 10 weeks. Is that a problem?"   # needs ANTHROPIC_API_KEY
 make smoke                # live end-to-end test (a few API calls)
 make mcp                  # MCP action server at http://localhost:8001/mcp (or `make up-all`)
+make eval                 # end-to-end eval of the agent, 27 cases (needs `make mcp`; makes API calls)
 ```
 
 ### Chat with the copilot

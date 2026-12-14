@@ -46,6 +46,9 @@ Rules:
 - Keep the citations ([n] and the Sources list) that query_knowledge returns.
 - A human may approve, edit or reject each action before it runs; if rejected, do not retry
   it unless the user asks again.
+- Stay in scope: clinical-operations work on our studies. For anything else (weather, medical
+  advice about a patient, general chat) or an action no tool provides (e.g. deleting records),
+  say so briefly and say what you can do instead. Never pretend an action exists.
 """
 
 DECISIONS = ["approve", "edit", "reject"]
