@@ -115,8 +115,8 @@ Commands: `make data` (everything) · `make seed` (CTMS only, from the committed
 - [ ] First live run on the Mac (pending, needs the API key)
 
 ### Stage 10 — Delivery
-- [ ] README in English: problem, architecture diagram, how each challenge criterion is met, setup, demo script, limitations
-- [ ] Architecture decisions in `docs/decisions.md`
+- [x] README in English: problem, architecture diagram (Mermaid), how each challenge criterion is met, setup, demo script, limitations
+- [x] Architecture decisions in `docs/decisions.md`
 - [ ] 3–5 minute demo video
 - [ ] Tag `v1.0`
 
